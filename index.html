@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>駕馭企業AI｜讀者專屬資源中心</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- 頂部品牌列 -->
+  <header class="bg-slate-900 text-white shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-sky-400 font-semibold">Reader Exclusive Portal</p>
+        <h1 class="text-lg sm:text-xl font-bold leading-snug">駕馭企業AI：從風險治理到創造獲利的12套管理模型</h1>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-300">
+        作者：黃國寶 (KP Huang)
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- ========================================== -->
+    <!-- 第一關：書本內容動態抽題驗證（預設顯示）       -->
+    <!-- ========================================== -->
+    <section id="gate-quiz" class="max-w-xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">步驟 1 / 2：讀者身分驗證</h2>
+          <p class="text-xs text-slate-500">請回答書中管理模型相關問題，驗證購書身分</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">隨機抽題驗證</span>
+          <button type="button" onclick="nextQuestion()" class="text-xs text-slate-500 hover:text-sky-700 underline cursor-pointer">
+            換一題
+          </button>
+        </div>
+        <p id="quiz-question" class="text-base font-semibold text-slate-800 mb-4 leading-relaxed"></p>
+        <div id="quiz-options" class="space-y-2.5"></div>
+        <p id="quiz-feedback" class="mt-4 text-sm font-medium hidden"></p>
+      </div>
+
+      <div class="text-center text-xs text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
+        <p>尚未購書？歡迎至台灣商務印書館或各大網路書店選購本書</p>
+        <p>
+          或直接了解企業方案：
+          <button type="button" onclick="triggerUpgrade()" class="text-sky-700 hover:underline font-medium cursor-pointer">
+            查看企業級完整合規工具包
+          </button>
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 第二關：讀者基本資訊登記（答對後顯示）         -->
+    <!-- ========================================== -->
+    <section id="gate-lead" class="hidden max-w-xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">步驟 2 / 2：登記領取讀者資源</h2>
+          <p class="text-xs text-slate-500">驗證成功！請留下基本資訊，立即解鎖互動工具與全套導讀影音</p>
+        </div>
+      </div>
+
+      <form id="lead-form" onsubmit="submitLeadForm(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">姓名 <span class="text-rose-500">*</span></label>
+          <input type="text" id="lead-name" required placeholder="請輸入您的姓名"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">電子信箱 (Email) <span class="text-rose-500">*</span></label>
+          <input type="email" id="lead-email" required placeholder="name@company.com"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">公司／服務單位</label>
+            <input type="text" id="lead-company" placeholder="選填（個人讀者可略過）"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">職稱／部門</label>
+            <input type="text" id="lead-title" placeholder="例如：品保主管、資訊長"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-400 leading-relaxed">
+          您提供的資訊僅用於本書讀者權益通知、後續勘誤更新與 AI 治理相關實務交流，絕不對外販售或洩漏。
+        </p>
+
+        <button type="submit" id="lead-submit-btn"
+                class="w-full py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold text-sm transition cursor-pointer">
+          送出資料並進入資源中心
+        </button>
+      </form>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 第三階段：Landing Page（填完資料後展開）       -->
+    <!-- ========================================== -->
+    <section id="portal-section" class="hidden space-y-8">
+      
+      <div class="bg-gradient-to-r from-sky-700 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-0.5 rounded-full mb-2">
+            ✓ 已完成讀者驗證與登記
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold">歡迎進入讀者專屬實戰資源中心</h2>
+          <p class="text-sm text-slate-200 mt-1">以下為本書搭配的互動工具、導讀影音，以及企業進階擴充入口。</p>
+        </div>
+      </div>
+
+      <!-- 卡片一 & 卡片三 並排區 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- 卡片一：免費 Canvas 互動網頁 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">免費讀者資源 01</span>
+              <span class="text-xs text-slate-400">互動式網頁工具</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">AI 治理實戰互動工具</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              搭配書中模型設計的線上互動網頁，協助您快速檢視企業導入 AI 面臨的常見挑戰與對應策略（支援繁中／英／日／德多語系）。
+            </p>
+          </div>
+          <a href="https://kphuang-ai.github.io/book-gov/tool.html" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center w-full px-4 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold text-sm transition">
+            開啟互動工具
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 卡片三：進階付費購買入口（預留接口） -->
+        <div class="bg-white rounded-2xl shadow-sm border-2 border-amber-200 p-6 flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">進階企業授權</span>
+              <span class="text-xs text-amber-600 font-medium">即將開放</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">企業級完整合規工具包與授權</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              專為品保、法遵與資訊團隊打造：包含完整 ISO/IEC 42001 差距分析矩陣、稽核查證工作底稿範本與進階自動化診斷工具。
+            </p>
+          </div>
+          <!-- TODO: 未來替換為 Portaly 或正式收費網址（請直接修改下方 JS 頂部的 UPGRADE_URL 變數） -->
+          <a id="upgrade-btn" href="#upgrade-coming-soon" onclick="handleUpgradeClick(event)"
+             class="inline-flex items-center justify-center w-full px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
+            了解進階企業授權方案
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- 卡片二：免費 MP4 導讀影音專區（支援擴充至 14 支） -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">免費讀者資源 02</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-2">作者實戰導讀影音系列</h3>
+          </div>
+          <span id="video-count-badge" class="text-xs text-slate-500"></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          <div class="lg:col-span-2">
+            <div class="aspect-video w-full rounded-xl overflow-hidden bg-slate-900 shadow-inner">
+              <iframe id="video-player" class="w-full h-full" src="" title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+              </iframe>
+            </div>
+            <p id="current-video-title" class="mt-3 text-base font-semibold text-slate-800"></p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 max-h-80 overflow-y-auto">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider px-2 pb-2 mb-2 border-b border-slate-200">
+              導讀章節選單
+            </p>
+            <div id="video-playlist" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 黃國寶 (KP Huang). All rights reserved.</p>
+      <button type="button" onclick="resetLockForTesting()" class="text-slate-400 hover:text-slate-600 underline cursor-pointer">
+        重新鎖定（測試驗證畫面用）
+      </button>
+    </div>
+  </footer>
+
+  <!-- 進階方案預留提示彈窗 -->
+  <div id="upgrade-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <h4 class="text-lg font-bold text-slate-900 mb-2">企業進階授權方案即將上線</h4>
+      <p class="text-sm text-slate-600 leading-relaxed mb-5">
+        企業級完整合規工具包與授權系統目前正在最後封裝測試中，上線後將直接於此處開放線上開通與授權取得，敬請期待！
+      </p>
+      <button type="button" onclick="closeUpgradeModal()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm cursor-pointer">
+        我知道了
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // 【作者設定區】日後修改後端網址、影片、題庫或收費網址，只需改這裡！
+    // =====================================================================
+
+    // 1. Google Apps Script 接收端點（請將 Step 1 部署產生的 /exec 網址貼在引號內）
+    const GAS_WEBHOOK_URL = "YOUR_GAS_WEBAPP_URL";
+
+    // 2. 進階付費網頁接口：未來 Portaly 或收費網站上線後，替換這裡的網址即可
+    const UPGRADE_URL = "#upgrade-coming-soon";
+
+    // 3. 書本抽題驗證題庫
+    const QUIZ_BANK = [
+      {
+        q: "核心管理模型：EDGE 處境與邊界評估架構中的 E 代表什麼意思？",
+        options: [
+          { key: "a", text: "a. Economic" },
+          { key: "b", text: "b. Environmental" },
+          { key: "c", text: "c. Effectiveness" },
+          { key: "d", text: "d. Empower" }
+        ],
+        answer: "b"
+      },
+      {
+        q: "核心管理模型：RACI+H 治理權責模型中的 A 代表什麼意思？",
+        options: [
+          { key: "a", text: "a. Available" },
+          { key: "b", text: "b. Accountability" },
+          { key: "c", text: "c. Affordable" },
+          { key: "d", text: "d. Accountable" }
+        ],
+        answer: "d"
+      }
+    ];
+
+    // 4. 導讀影音清單（日後可照格式擴充至 14 支，網址尾端記得加 ?rel=0）
+    const VIDEO_LIST = [
+      {
+        ep: "01",
+        title: "導航篇 國際法規與標準導航",
+        embedUrl: "https://www.youtube.com/embed/hHzUPi5Ercw?rel=0"
+      }
+    ];
+
+    // =====================================================================
+    // 【系統運作邏輯區】以下不需要修改
+    // =====================================================================
+    const STORAGE_KEY = "kp_book_gov_unlocked_v2";
+    let currentQuizIndex = 0;
+    let currentVideoIndex = 0;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const upgradeBtn = document.getElementById("upgrade-btn");
+      if (UPGRADE_URL !== "#upgrade-coming-soon") {
+        upgradeBtn.href = UPGRADE_URL;
+        upgradeBtn.target = "_blank";
+        upgradeBtn.rel = "noopener noreferrer";
+      }
+
+      if (localStorage.getItem(STORAGE_KEY) === "true") {
+        showPortal();
+      } else {
+        currentQuizIndex = Math.floor(Math.random() * QUIZ_BANK.length);
+        renderQuestion();
+      }
+    });
+
+    function renderQuestion() {
+      const item = QUIZ_BANK[currentQuizIndex];
+      document.getElementById("quiz-question").textContent = item.q;
+      const optionsContainer = document.getElementById("quiz-options");
+      const feedback = document.getElementById("quiz-feedback");
+      feedback.classList.add("hidden");
+      optionsContainer.innerHTML = "";
+
+      item.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt.text;
+        btn.className = "w-full text-left px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-sky-50 hover:border-sky-300 text-sm font-medium text-slate-700 transition cursor-pointer";
+        btn.onclick = () => checkAnswer(opt.key);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedKey) {
+      const item = QUIZ_BANK[currentQuizIndex];
+      const feedback = document.getElementById("quiz-feedback");
+      feedback.classList.remove("hidden");
+
+      if (selectedKey === item.answer) {
+        feedback.textContent = "✓ 驗證通過！請填寫基本資訊以領取資源...";
+        feedback.className = "mt-4 text-sm font-semibold text-emerald-700";
+        setTimeout(() => {
+          document.getElementById("gate-quiz").classList.add("hidden");
+          document.getElementById("gate-lead").classList.remove("hidden");
+        }, 450);
+      } else {
+        feedback.textContent = "✕ 答案不正確，請再翻閱書中內容確認，或點擊右上方「換一題」。";
+        feedback.className = "mt-4 text-sm font-medium text-rose-600";
+      }
+    }
+
+    function nextQuestion() {
+      if (QUIZ_BANK.length <= 1) return;
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * QUIZ_BANK.length);
+      } while (nextIdx === currentQuizIndex);
+      currentQuizIndex = nextIdx;
+      renderQuestion();
+    }
+
+    async function submitLeadForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("lead-submit-btn");
+      btn.disabled = true;
+      btn.textContent = "資料處理中，即將進入...";
+
+      const payload = {
+        name: document.getElementById("lead-name").value.trim(),
+        email: document.getElementById("lead-email").value.trim(),
+        company: document.getElementById("lead-company").value.trim(),
+        title: document.getElementById("lead-title").value.trim()
+      };
+
+      try {
+        if (GAS_WEBHOOK_URL && GAS_WEBHOOK_URL !== "YOUR_GAS_WEBAPP_URL") {
+          await fetch(GAS_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.error("Lead submission error:", err);
+      } finally {
+        localStorage.setItem(STORAGE_KEY, "true");
+        showPortal();
+      }
+    }
+
+    function showPortal() {
+      document.getElementById("gate-quiz").classList.add("hidden");
+      document.getElementById("gate-lead").classList.add("hidden");
+      document.getElementById("portal-section").classList.remove("hidden");
+      renderVideos();
+    }
+
+    function renderVideos() {
+      document.getElementById("video-count-badge").textContent = `目前收錄 ${VIDEO_LIST.length} 集導讀影音`;
+      const playlistEl = document.getElementById("video-playlist");
+      playlistEl.innerHTML = "";
+
+      VIDEO_LIST.forEach((v, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = idx === currentVideoIndex;
+        btn.className = `w-full text-left px-3 py-2.5 rounded-lg text-sm transition cursor-pointer flex items-start gap-2.5 ${
+          isActive ? "bg-sky-700 text-white font-semibold shadow-sm" : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
+        }`;
+        btn.innerHTML = `<span class="text-xs px-1.5 py-0.5 rounded ${isActive ? "bg-sky-600 text-white" : "bg-slate-200 text-slate-600"} shrink-0">${v.ep}</span><span class="leading-snug">${v.title}</span>`;
+        btn.onclick = () => {
+          currentVideoIndex = idx;
+          renderVideos();
+        };
+        playlistEl.appendChild(btn);
+      });
+
+      const activeVideo = VIDEO_LIST[currentVideoIndex];
+      const player = document.getElementById("video-player");
+      if (player.src !== activeVideo.embedUrl) {
+        player.src = activeVideo.embedUrl;
+      }
+      document.getElementById("current-video-title").textContent = `${activeVideo.ep}｜${activeVideo.title}`;
+    }
+
+    function handleUpgradeClick(e) {
+      if (UPGRADE_URL === "#upgrade-coming-soon") {
+        e.preventDefault();
+        triggerUpgrade();
+      }
+    }
+
+    function triggerUpgrade() {
+      if (UPGRADE_URL !== "#upgrade-coming-soon") {
+        window.open(UPGRADE_URL, "_blank", "noopener,noreferrer");
+      } else {
+        const modal = document.getElementById("upgrade-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeUpgradeModal() {
+      const modal = document.getElementById("upgrade-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function resetLockForTesting() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  </script>
+</body>
+</html>
