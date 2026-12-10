@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企業 AI 治理成熟度高階診斷系統 v5 (純 HTML 獨立版) | Executive AI Governance Diagnostic</title>
+  <style>
+    :root {
+      --forest-900: #0F2922;
+      --forest-800: #163A30;
+      --forest-700: #1E4B3E;
+      --teal-700: #0F766E;
+      --gold-500: #B4833E;
+      --gold-400: #E3BA78;
+      --ivory-50: #FAF8F5;
+      --border-warm: #E5E0D8;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --emerald-bg: #D1FAE5;
+      --emerald-text: #065F46;
+      --emerald-border: #A7F3D0;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --amber-border: #FDE68A;
+      --rose-bg: #FFE4E6;
+      --rose-text: #9F1239;
+      --rose-border: #FECDD3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--ivory-50);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    .font-serif-exec {
+      font-family: Georgia, "Noto Serif TC", "PMingLiU", serif;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      font-family: inherit;
+    }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .icon-svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    /* Header */
+    .masthead {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--forest-900); color: var(--ivory-50);
+      border-bottom: 2px solid var(--gold-500);
+      box-shadow: 0 2px 8px rgba(15,41,34,0.18);
+    }
+    .masthead-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 20px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand-btn {
+      display: flex; align-items: center; gap: 12px; text-align: left; color: inherit; min-width: 0;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--forest-800); border: 1px solid rgba(180,131,62,0.6);
+      display: flex; align-items: center; justify-content: center; color: var(--gold-400); flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: #B7C9C2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-hdr {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 8px; font-size: 12px; font-weight: 600;
+      background: var(--forest-800); color: var(--ivory-50); border: 1px solid #2D5E4F;
+      transition: background 0.15s;
+    }
+    .btn-hdr:hover { background: var(--forest-700); }
+    .btn-hdr-gold {
+      background: var(--gold-500); color: #fff; border-color: var(--gold-500);
+    }
+    .btn-hdr-gold:hover { background: #9E7031; }
+    .text-gold { color: var(--gold-400); }
+
+    /* Demo Banner */
+    .demo-banner {
+      background: var(--amber-bg); border-bottom: 1px solid #F59E0B; color: #78350F;
+    }
+    .demo-banner-inner {
+      max-width: 1280px; margin: 0 auto; padding: 8px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600;
+    }
+    .btn-clear-demo {
+      padding: 4px 12px; border-radius: 6px; background: #78350F; color: #fff; font-size: 12px; font-weight: 600;
+    }
+
+    /* Main Layout */
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 24px; }
+    .card {
+      background: #fff; border: 1px solid var(--border-warm); border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    /* Landing */
+    .landing-grid { display: grid; grid-template-columns: 1.4fr 1fr; overflow: hidden; }
+    .landing-left { padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+    .landing-right {
+      background: var(--forest-900); padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+      border-left: 1px solid var(--border-warm);
+    }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      background: rgba(15,41,34,0.06); border: 1px solid rgba(180,131,62,0.35); font-size: 12px; font-weight: 600; color: var(--forest-900);
+    }
+    .hero-title { font-size: 26px; font-weight: 700; color: var(--forest-900); line-height: 1.35; }
+    .hero-desc { font-size: 14px; color: #475569; line-height: 1.65; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .step-box { padding: 14px; border-radius: 10px; background: var(--ivory-50); border: 1px solid var(--border-warm); }
+    .step-num { font-size: 11px; font-weight: 700; color: var(--gold-500); }
+    .step-t { font-size: 14px; font-weight: 700; color: var(--forest-900); margin-top: 4px; }
+    .step-d { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .thresh-bar {
+      padding: 12px 14px; border-radius: 10px; background: var(--ivory-50); border: 1px solid var(--border-warm);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .b-pass { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .b-pass .dot { background: #059669; }
+    .b-cond { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .b-cond .dot { background: #D97706; }
+    .b-fail { background: var(--rose-bg); color: var(--rose-text); border: 1px solid var(--rose-border); }
+    .b-fail .dot { background: #E11D48; }
+    .b-neutral { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+    .b-neutral .dot { background: #94A3B8; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px;
+      background: var(--forest-900); color: var(--ivory-50); font-size: 14px; font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15,41,34,0.2);
+    }
+    .btn-primary:hover { background: var(--forest-800); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 10px;
+      background: #fff; color: var(--forest-900); border: 1px solid var(--border-warm); font-size: 14px; font-weight: 600;
+    }
+    .btn-secondary:hover { background: var(--ivory-50); }
+
+    /* Preview Mockup */
+    .preview-card {
+      background: #fff; border-radius: 12px; padding: 16px; border: 1px solid rgba(180,131,62,0.45);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 12px;
+    }
+    .mini-bar-row { display: flex; align-items: center; gap: 8px; font-size: 10px; }
+    .mini-track { flex: 1; height: 6px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; background: var(--teal-700); border-radius: 999px; }
+
+    /* Command Strip */
+    .cmd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cmd-card { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .score-hero { font-size: 36px; font-weight: 700; color: var(--forest-900); line-height: 1; }
+    .progress-track { width: 100%; height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--teal-700); transition: width 0.25s; }
+    .empty-chart-box {
+      flex: 1; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 16px; border-radius: 10px; background: var(--ivory-50);
+      border: 1px dashed var(--border-warm); color: var(--text-muted); font-size: 12px;
+    }
+
+    /* Tabs & Stepper */
+    .tab-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid var(--border-warm); padding-bottom: 12px;
+    }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      background: #fff; color: #475569; border: 1px solid var(--border-warm);
+    }
+    .tab-btn.active { background: var(--forest-900); color: var(--ivory-50); border-color: var(--forest-900); }
+
+    /* Chapter Ribbon */
+    .ribbon-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+    .ch-pill {
+      padding: 8px 4px; border-radius: 8px; border: 1px solid var(--border-warm);
+      background: #fff; text-align: center; transition: all 0.15s;
+    }
+    .ch-pill.active { background: var(--forest-900); color: var(--ivory-50); border-color: var(--gold-500); }
+    .ch-pill-id { font-size: 11px; font-weight: 700; color: var(--teal-700); }
+    .ch-pill.active .ch-pill-id { color: var(--gold-400); }
+    .ch-pill-score { font-size: 10px; font-weight: 700; margin-top: 3px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+
+    /* Chapter Detail & Items */
+    .detail-card { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+    .detail-header {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid var(--border-warm); padding-bottom: 16px;
+    }
+    .item-box {
+      border: 1px solid var(--border-warm); border-radius: 12px; background: rgba(250,248,245,0.65);
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .item-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .seg-group { display: flex; width: 165px; border: 1px solid var(--border-warm); border-radius: 8px; overflow: hidden; background: #fff; }
+    .seg-btn {
+      flex: 1; padding: 8px 0; font-size: 12px; font-weight: 700; color: #334155;
+      border-right: 1px solid var(--border-warm); background: #fff;
+    }
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn.selected { background: var(--forest-900); color: var(--gold-400); }
+    .na-btn {
+      padding: 8px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border-warm); background: #fff; color: #475569;
+    }
+    .na-btn.selected { background: #334155; color: #fff; border-color: #334155; }
+    .anchors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: 12px; }
+    .anchor-card { padding: 10px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--border-warm); }
+    .anchor-card.sel-1 { border-color: #F43F5E; box-shadow: 0 0 0 1px #FDA4AF; }
+    .anchor-card.sel-3 { border-color: #F59E0B; box-shadow: 0 0 0 1px #FCD34D; }
+    .anchor-card.sel-5 { border-color: #059669; box-shadow: 0 0 0 1px #6EE7B7; }
+
+    /* Heatmap & Report */
+    .heatmap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .hm-card { padding: 16px; border-radius: 12px; border: 1px solid var(--border-warm); background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .hm-pass { background: rgba(209,250,229,0.45); border-color: var(--emerald-border); }
+    .hm-cond { background: rgba(254,243,199,0.45); border-color: var(--amber-border); }
+    .hm-fail { background: rgba(255,228,230,0.45); border-color: var(--rose-border); }
+    .weak-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .report-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .report-table th { background: var(--ivory-50); font-size: 12px; font-weight: 700; color: #475569; padding: 10px 12px; border-top: 1px solid var(--border-warm); border-bottom: 1px solid var(--border-warm); }
+    .report-table td { padding: 12px; border-bottom: 1px solid var(--border-warm); font-size: 12px; vertical-align: top; }
+
+    /* Modals & Inputs */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(15,41,34,0.7);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 14px; border: 1px solid var(--border-warm);
+      max-width: 520px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      display: flex; flex-direction: column; gap: 14px; max-height: 90vh; overflow-y: auto;
+    }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .input-field {
+      width: 100%; padding: 8px 12px; font-size: 13px; border-radius: 8px;
+      border: 1px solid #CBD5E1; outline: none; background: #fff;
+    }
+    .input-field:focus { border-color: var(--teal-700); box-shadow: 0 0 0 2px rgba(15,118,110,0.15); }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 60;
+      background: var(--forest-900); color: var(--ivory-50); font-size: 12px; font-weight: 600;
+      padding: 10px 16px; border-radius: 8px; border: 1px solid var(--gold-500);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .landing-grid, .cmd-grid { grid-template-columns: 1fr; }
+      .landing-right { border-left: none; border-top: 1px solid var(--border-warm); }
+      .ribbon-grid { grid-template-columns: repeat(6, 1fr); }
+      .heatmap-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .steps-grid, .anchors-grid, .weak-grid, .form-grid-2, .heatmap-grid { grid-template-columns: 1fr; }
+      .ribbon-grid { grid-template-columns: repeat(4, 1fr); }
+      .brand-sub { display: none; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .card { box-shadow: none !important; }
+    }
+  </style>
+  <script>
+    document.addEventListener('contextmenu', function (e) {
+      if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) ||
+          (e.ctrlKey && ['u', 'U', 'c', 'C', 'v', 'V'].includes(e.key) && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName))) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="masthead no-print">
+    <div class="masthead-inner">
+      <button id="btn-home-logo" type="button" class="brand-btn">
+        <div class="brand-icon" id="icon-compass"></div>
+        <div style="min-width:0;">
+          <div id="app-title" class="brand-title font-serif-exec">企業 AI 治理成熟度高階診斷系統</div>
+          <div id="app-subtitle" class="brand-sub">《企業的 AI 治理課》Ch01–Ch12 實戰配套工具 · ISO 42001 / EN 18286 對標</div>
+        </div>
+      </button>
+      <div class="header-actions">
+        <button id="btn-demo-trigger" type="button" class="btn-hdr text-gold"><span id="icon-sparkles"></span><span id="lbl-demo-btn">載入範例資料</span></button>
+        <button id="btn-register" type="button" class="btn-hdr"><span id="icon-building"></span><span id="lbl-register-btn">組織註冊</span></button>
+        <button id="btn-export" type="button" class="btn-hdr btn-hdr-gold"><span id="icon-export"></span><span id="lbl-export-btn">匯出報告</span></button>
+        <button id="btn-lang" type="button" class="btn-hdr text-gold"><span id="icon-globe"></span><span id="lbl-lang">EN</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demo Banner -->
+  <div id="demo-banner" class="demo-banner hidden no-print">
+    <div class="demo-banner-inner">
+      <div style="display:flex;align-items:center;gap:8px;"><span id="icon-warn"></span><span id="lbl-demo-banner-text">目前為範例資料（僅供預覽功能，非貴公司真實數據）</span></div>
+      <button id="btn-clear-demo" type="button" class="btn-clear-demo"><span id="lbl-clear-demo">一鍵清除並重新開始</span></button>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- VIEW 0: Landing -->
+    <section id="view-landing" class="card landing-grid">
+      <div class="landing-left">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div><span class="pill-badge"><span id="icon-book-hero"></span><span id="lbl-land-badge">對應《企業的 AI 治理課》第 1～12 章完整量表 · 預估 10–15 分鐘</span></span></div>
+          <h2 id="lbl-land-title" class="hero-title font-serif-exec">用 49 項高階治理檢核，精準診斷企業 AI 落地風險與成熟度</h2>
+          <p id="lbl-land-desc" class="hero-desc">本工具彙整全書 PDCA 12 章節「成熟度評估量表」，對標 ISO/IEC 42001 與歐盟 EN 18286:2026，協助經營團隊盤點組織盲點、產出放行判定與具體行動處方。</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-box"><div class="step-num">STEP 01</div><div id="lbl-step1-t" class="step-t">登記組織資料</div><div id="lbl-step1-d" class="step-d">填寫受評企業與角色，建立專屬報告抬頭</div></div>
+          <div class="step-box"><div class="step-num" style="color:var(--teal-700);">STEP 02</div><div id="lbl-step2-t" class="step-t">逐章分頁自評</div><div id="lbl-step2-d" class="step-d">1–5 分刻度搭配 N/A 選項，切換自動存檔</div></div>
+          <div class="step-box"><div class="step-num" style="color:var(--forest-900);">STEP 03</div><div id="lbl-step3-t" class="step-t">取得診斷處方</div><div id="lbl-step3-d" class="step-d">即時生成雷達圖、放行判定與顧問建議</div></div>
+        </div>
+
+        <div class="thresh-bar">
+          <strong id="lbl-land-thresh-title" style="color:var(--forest-900);">統一放行門檻：</strong>
+          <span class="badge b-pass"><span class="dot"></span><span id="lbl-t-pass">80 分以上：放行</span></span>
+          <span class="badge b-cond"><span class="dot"></span><span id="lbl-t-cond">70–79 分：有條件放行（需補處理說明）</span></span>
+          <span class="badge b-fail"><span class="dot"></span><span id="lbl-t-fail">70 分以下：退回</span></span>
+        </div>
+
+        <div class="cta-row">
+          <button id="btn-start-assess" type="button" class="btn-primary"><span id="lbl-cta-start">開始評估</span><span id="icon-arrow-start"></span></button>
+          <button id="btn-land-reg" type="button" class="btn-secondary"><span id="icon-reg-cta"></span><span id="lbl-cta-reg">先登記組織資料</span></button>
+        </div>
+      </div>
+
+      <div class="landing-right">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--gold-400);font-weight:600;">
+          <span id="lbl-preview-tag">產出成果預覽 · 行動處方報告範例</span>
+          <span style="padding:2px 8px;border-radius:4px;background:var(--forest-800);border:1px solid rgba(180,131,62,0.4);font-size:10px;">PREVIEW</span>
+        </div>
+        <div class="preview-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F1F5F9;padding-bottom:10px;">
+            <div>
+              <div id="lbl-prev-org" style="font-size:10px;font-weight:700;color:var(--teal-700);">範例企業：創緯智聯科技</div>
+              <div id="lbl-prev-title" class="font-serif-exec" style="font-size:14px;font-weight:700;color:var(--forest-900);">高階 AI 治理診斷摘要</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="font-serif-exec" style="font-size:24px;font-weight:700;color:var(--forest-900);">84.5</div>
+              <span id="lbl-prev-badge" class="badge b-pass" style="font-size:9px;padding:2px 6px;">放行 (>=80)</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="mini-bar-row"><span style="width:42px;color:#64748B;font-weight:600;">Plan</span><div class="mini-track"><div class="mini-fill" style="width:85%;"></div></div><span style="width:24px;text-align:right;font-weight:700;">85</span></div>
+            <div class="mini-bar-row"><span style="width:42px;color:#64748B;font-weight:600;">Do</span><div class="mini-track"><div class="mini-fill" style="width:74%;background:#F59E0B;"></div></div><span style="width:24px;text-align:right;font-weight:700;color:#B45309;">74</span></div>
+            <div class="mini-bar-row"><span style="width:42px;color:#64748B;font-weight:600;">Check</span><div class="mini-track"><div class="mini-fill" style="width:88%;"></div></div><span style="width:24px;text-align:right;font-weight:700;">88</span></div>
+            <div class="mini-bar-row"><span style="width:42px;color:#64748B;font-weight:600;">Act</span><div class="mini-track"><div class="mini-fill" style="width:91%;"></div></div><span style="width:24px;text-align:right;font-weight:700;">91</span></div>
+          </div>
+          <div style="padding:10px;border-radius:8px;background:var(--amber-bg);border:1px solid var(--amber-border);">
+            <div id="lbl-prev-rx-t" style="font-size:10px;font-weight:700;color:#78350F;">優先處方：Ch05 資料防火牆 (SHIELD) · 有條件放行</div>
+            <p id="lbl-prev-rx-d" style="font-size:10px;color:#92400E;margin-top:3px;line-height:1.5;">建議立即部署自動化 PII 去機敏閘門並封鎖非授權影子 AI 工具，於 30 天內完成技術補強。</p>
+          </div>
+        </div>
+        <p id="lbl-prev-foot" style="font-size:11px;color:#B7C9C2;line-height:1.5;">完成第 12 章後系統將自動產出專屬診斷報告，並支援 PDF 列印、JSON/CSV 匯出與提交給講師。</p>
+      </div>
+    </section>
+
+    <!-- WORKSPACE -->
+    <div id="workspace-shell" class="hidden" style="display:flex;flex-direction:column;gap:22px;">
+      <!-- 3-Column Command Strip -->
+      <section class="cmd-grid">
+        <div class="card cmd-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <div>
+              <span id="lbl-overall-badge" class="badge b-neutral"><span class="dot"></span><span>待評估</span></span>
+              <h2 id="lbl-overall-title" class="font-serif-exec" style="font-size:18px;font-weight:700;color:var(--forest-900);margin-top:8px;">總體治理成熟度指數</h2>
+              <p id="lbl-org-display" style="font-size:12px;color:var(--text-muted);margin-top:3px;">受評組織：尚未填寫</p>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div class="font-serif-exec score-hero tabular-nums"><span id="val-total-score">0</span><span style="font-size:13px;font-family:sans-serif;color:#94A3B8;font-weight:500;"> / 100</span></div>
+              <p id="lbl-progress-count" style="font-size:11px;color:var(--text-muted);margin-top:4px;">已完成 0 / 49 項</p>
+            </div>
+          </div>
+          <div class="progress-track"><div id="overall-progress-bar" class="progress-fill" style="width:0%;"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #F1F5F9;padding-top:10px;font-size:11px;">
+            <span style="display:inline-flex;align-items:center;gap:4px;color:var(--teal-700);font-weight:600;"><span id="icon-autosave"></span><span id="lbl-autosave-text">已啟用切換自動儲存</span></span>
+            <button id="btn-back-landing" type="button" style="font-weight:700;color:var(--forest-900);" class="no-print"><span id="lbl-back-landing">回到說明首頁</span></button>
+          </div>
+        </div>
+
+        <!-- Native SVG PDCA Chart -->
+        <div class="card cmd-card">
+          <div>
+            <h3 id="lbl-pdca-title" class="font-serif-exec" style="font-size:14px;font-weight:700;color:var(--forest-900);">PDCA 四階段構面均衡度</h3>
+            <p id="lbl-pdca-sub" style="font-size:11px;color:var(--text-muted);">對照 80 分放行門檻</p>
+          </div>
+          <div id="pdca-empty" class="empty-chart-box">
+            <div id="icon-pdca-empty" style="margin-bottom:6px;color:#CBD5E1;"></div>
+            <p id="lbl-pdca-empty-msg">完成第一章自評後，此處將即時生成 PDCA 四階段均衡分析圖。</p>
+          </div>
+          <div id="pdca-svg-wrap" class="hidden" style="width:100%;"></div>
+        </div>
+
+        <!-- Native SVG Radar Chart -->
+        <div class="card cmd-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 id="lbl-radar-title" class="font-serif-exec" style="font-size:14px;font-weight:700;color:var(--forest-900);">12 章節雷達分布</h3>
+            <div style="display:flex;gap:10px;font-size:10px;color:var(--text-muted);">
+              <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--teal-700);display:inline-block;"></span><span id="lbl-legend-self">自評</span></span>
+              <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--gold-500);display:inline-block;"></span><span id="lbl-legend-gate">80分</span></span>
+            </div>
+          </div>
+          <div id="radar-empty" class="empty-chart-box">
+            <div id="icon-radar-empty" style="margin-bottom:6px;color:#CBD5E1;"></div>
+            <p id="lbl-radar-empty-msg">完成第一章自評後，此處將即時生成您的組織治理雷達圖。</p>
+          </div>
+          <div id="radar-svg-wrap" class="hidden" style="width:100%;display:flex;justify-content:center;"></div>
+        </div>
+      </section>
+
+      <!-- Tabs & Stepper -->
+      <div class="tab-bar no-print">
+        <div class="tab-group">
+          <button id="tab-assess" type="button" class="tab-btn active"><span id="lbl-tab-assess">單章分頁自評</span></button>
+          <button id="tab-heatmap" type="button" class="tab-btn"><span id="lbl-tab-heatmap">12 章節熱力圖</span></button>
+          <button id="tab-report" type="button" class="tab-btn"><span id="lbl-tab-report">診斷結果與行動處方</span></button>
+        </div>
+        <div id="stepper-indicator" style="display:flex;align-items:center;gap:10px;">
+          <span id="lbl-step-counter" style="font-size:12px;font-weight:700;color:var(--forest-900);">第 1 / 12 章</span>
+          <div style="width:140px;height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;">
+            <div id="chapter-step-bar" style="height:100%;background:var(--gold-500);width:8.33%;transition:width 0.25s;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 1: Paged Assessment -->
+      <section id="view-assess" style="display:flex;flex-direction:column;gap:16px;">
+        <div id="chapter-ribbon" class="ribbon-grid no-print"></div>
+        <div id="chapter-detail" class="card detail-card"></div>
+      </section>
+
+      <!-- VIEW 2: Heatmap -->
+      <section id="view-heatmap" class="hidden">
+        <div id="heatmap-grid" class="heatmap-grid"></div>
+      </section>
+
+      <!-- VIEW 3: Report & Instructor Submit -->
+      <section id="view-report" class="hidden">
+        <div id="report-content" style="display:flex;flex-direction:column;gap:20px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Demo Modal -->
+  <div id="modal-demo" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F1F5F9;padding-bottom:10px;">
+        <h3 class="font-serif-exec" style="font-size:18px;font-weight:700;color:var(--forest-900);">載入範例資料</h3>
+        <button id="btn-close-demo" type="button" class="icon-close-btn"></button>
+      </div>
+      <div id="demo-overwrite-warn" class="hidden" style="padding:10px;border-radius:8px;background:var(--rose-bg);border:1px solid var(--rose-border);font-size:12px;color:var(--rose-text);font-weight:600;">
+        偵測到您目前已填寫部分自評分數，載入範例資料將會覆蓋現有填答進度，確定要繼續嗎？
+      </div>
+      <p style="font-size:12px;color:#475569;">請選擇要載入的模擬企業成熟度情境，系統將在頂端標註「目前為範例資料」，並可隨時一鍵清除：</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="btn-confirm-init" type="button" style="text-align:left;padding:10px 14px;border-radius:8px;border:1px solid var(--rose-border);background:var(--rose-bg);color:var(--rose-text);font-size:12px;font-weight:700;">初始導入期（多數項目 1–2 分，呈現高風險警示）</button>
+        <button id="btn-confirm-mid" type="button" style="text-align:left;padding:10px 14px;border-radius:8px;border:1px solid var(--amber-border);background:var(--amber-bg);color:var(--amber-text);font-size:12px;font-weight:700;">合規推進期（多數項目 3–4 分，呈現有條件放行）</button>
+        <button id="btn-confirm-mature" type="button" style="text-align:left;padding:10px 14px;border-radius:8px;border:1px solid var(--emerald-border);background:var(--emerald-bg);color:var(--emerald-text);font-size:12px;font-weight:700;">標竿領航期（多數項目 4–5 分，呈現全面達標）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip Modal -->
+  <div id="modal-tooltip" class="modal-backdrop hidden no-print">
+    <div class="modal-box" style="max-width:440px;border-color:rgba(180,131,62,0.5);">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F1F5F9;padding-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="tt-badge" style="padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;background:var(--forest-900);color:var(--gold-400);">EDGE</span>
+          <h4 id="tt-title" class="font-serif-exec" style="font-size:16px;font-weight:700;color:var(--forest-900);">核心管理模型說明</h4>
+        </div>
+        <button id="btn-close-tt" type="button" class="icon-close-btn"></button>
+      </div>
+      <p id="tt-explain" style="font-size:13px;color:#334155;line-height:1.6;"></p>
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:var(--ivory-50);border:1px solid var(--border-warm);font-size:12px;font-weight:600;color:#8A6128;">
+        <span id="icon-tt-book"></span><span id="tt-bookref"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <div id="modal-register" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F1F5F9;padding-bottom:10px;">
+        <div>
+          <h3 id="lbl-modal-reg-title" class="font-serif-exec" style="font-size:18px;font-weight:700;color:var(--forest-900);">受評組織與使用者註冊資料</h3>
+          <p id="lbl-modal-reg-sub" style="font-size:11px;color:var(--text-muted);margin-top:2px;">填寫後將納入診斷報告抬頭，並可匯出 JSON/CSV 歸檔</p>
+        </div>
+        <button id="btn-close-reg" type="button" class="icon-close-btn"></button>
+      </div>
+      <form id="form-register" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-grid-2">
+          <div><label id="lbl-reg-name" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">填表人姓名</label><input id="reg-name" type="text" placeholder="例如：王小明" class="input-field" /></div>
+          <div><label id="lbl-reg-title" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">職稱 / 角色</label><input id="reg-title" type="text" placeholder="例如：資訊長 / 專案總監" class="input-field" /></div>
+        </div>
+        <div class="form-grid-2">
+          <div><label id="lbl-reg-org" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">企業 / 組織名稱</label><input id="reg-org" type="text" placeholder="例如：創緯智聯科技股份有限公司" class="input-field" /></div>
+          <div><label id="lbl-reg-industry" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">產業別</label><input id="reg-industry" type="text" placeholder="例如：智慧物流 / 製造業 / 金融" class="input-field" /></div>
+        </div>
+        <div><label id="lbl-reg-email" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">電子郵件 (Email)</label><input id="reg-email" type="email" placeholder="name@company.com" class="input-field" /></div>
+        <div style="padding:12px;border-radius:8px;background:var(--ivory-50);border:1px solid var(--border-warm);display:flex;flex-direction:column;gap:6px;">
+          <div id="lbl-reg-privacy-title" style="font-size:11px;font-weight:700;color:var(--forest-900);">資料收集與隱私保護說明</div>
+          <p id="lbl-reg-privacy-desc" style="font-size:11px;color:#475569;line-height:1.55;">本系統所收集之組織名稱、產業別、聯絡資訊與自評分數，僅用於產出專屬 AI 治理診斷報告、課程教學統計分析及後續顧問追蹤服務；未經貴組織書面同意，絕不對外揭露或轉作其他商業用途。</p>
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding-top:4px;">
+            <input id="reg-consent" type="checkbox" style="margin-top:2px;width:15px;height:15px;accent-color:var(--forest-900);" />
+            <span id="lbl-reg-consent" style="font-size:12px;font-weight:600;color:var(--forest-900);">我已閱讀並同意上述資料收集與使用說明（必填）</span>
+          </label>
+          <p id="reg-consent-err" class="hidden" style="font-size:11px;font-weight:600;color:var(--rose-text);">請先勾選同意資料收集說明後再儲存。</p>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+          <button id="btn-cancel-reg" type="button" class="btn-secondary" style="padding:8px 16px;font-size:12px;">取消</button>
+          <button id="btn-save-reg" type="submit" class="btn-primary" style="padding:8px 16px;font-size:12px;">儲存資料</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="modal-export" class="modal-backdrop hidden no-print">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F1F5F9;padding-bottom:10px;">
+        <h3 id="lbl-modal-exp-title" class="font-serif-exec" style="font-size:18px;font-weight:700;color:var(--forest-900);">匯出評估結果與註冊資料</h3>
+        <button id="btn-close-exp" type="button" class="icon-close-btn"></button>
+      </div>
+      <p id="lbl-modal-exp-sub" style="font-size:12px;color:#475569;line-height:1.55;">您可以將本次自評分數、註冊資料與行動處方匯出為 JSON 或 CSV 檔案存查，或直接列印成 PDF 報告。</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="btn-dl-json" type="button" class="btn-secondary" style="justify-content:space-between;font-size:13px;"><span id="lbl-dl-json">下載完整 JSON 檔案（含 N/A 與補充說明）</span><span id="icon-json"></span></button>
+        <button id="btn-dl-csv" type="button" class="btn-secondary" style="justify-content:space-between;font-size:13px;"><span id="lbl-dl-csv">下載 Excel 相容 CSV 評估報表</span><span id="icon-csv"></span></button>
+        <button id="btn-print-pdf" type="button" class="btn-primary" style="justify-content:space-between;font-size:13px;"><span id="lbl-print-pdf">列印 / 另存 PDF 執行摘要報告</span><span id="icon-print"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const ICONS = {
+      compass: '<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      sparkles: '<svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>',
+      building: '<svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>',
+      exportIcon: '<svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>',
+      globe: '<svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+      warn: '<svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>',
+      book: '<svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      arrowRight: '<svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+      check: '<svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+      barChart: '<svg class="icon-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>',
+      radarIcon: '<svg class="icon-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><circle cx="12" cy="12" r="3"/></svg>',
+      close: '<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>',
+      help: '<svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>',
+      info: '<svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>',
+      send: '<svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+      fileJson: '<svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4833E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+      fileCsv: '<svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" x2="16" y1="13" y2="13"/><line x1="8" x2="16" y1="17" y2="17"/></svg>',
+      printer: '<svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E3BA78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>'
+    };
+
+    const CHAPTERS = [
+      {
+        id: "Ch01", phase: "Plan", model: "EDGE",
+        titleZh: "第 1 章：處境分析與利害關係人期望", titleEn: "Ch01: Context Analysis & Stakeholder Expectations",
+        tableZh: "AI 專案處境與利害關係人成熟度評估量表", tableEn: "AI Project Context & Stakeholder Maturity Table",
+        gateDescZh: "總分達 80 分以上始准予成立專案與放行", gateDescEn: "Score >= 80 required for project initiation & release",
+        adviceLowZh: "建議立即導入 PESTEL+S 處境掃描與「魔鬼題庫」極端壓力測試，並以程式碼層級攔截未授權承諾，避免落入 PoC 死亡谷。",
+        adviceMidZh: "已具備基礎處境盤點，建議補強外部極端情境（反諷、多重衝突條件）與優雅降級轉接真人的紅隊演練。",
+        adviceHighZh: "處境與邊界防禦極為成熟，建議將 EDGE 魔鬼測試集納入常態 CI/CD 自動驗收門檻。",
+        items: [
+          {
+            id: "1.1", weight: 25, clause: "ISO 42001 Cl. 4.1", roleZh: "專案總監", roleEn: "Project Director",
+            nameZh: "處境分析完整度", nameEn: "Context Analysis Completeness",
+            dimZh: "內外部處境與法規盤點", dimEn: "Internal/External Context & Regulatory Scan",
+            s1Zh: "完全未做處境分析，僅憑主管主觀願景推動。", s1En: "No context analysis; driven solely by subjective vision.",
+            s3Zh: "完成了技術可行性評估，但缺乏法規與極端突發事件考量。", s3En: "Technical feasibility assessed, lacking legal and extreme event factors.",
+            s5Zh: "已完成完整的 PESTEL+S 矩陣分析，清晰識別出法律紅線、通關法規與極端環境限制。", s5En: "Complete PESTEL+S matrix identifying legal redlines and extreme constraints.",
+            tipZh: "以 PESTEL+S 盤點法規與營運突發情境。", tipEn: "Conduct PESTEL+S scan covering regulations and edge disruptions."
+          },
+          {
+            id: "1.2", weight: 25, clause: "ISO 42001 Cl. 4.2", roleZh: "客服主管", roleEn: "CS Lead",
+            nameZh: "利害關係人期望", nameEn: "Stakeholder Expectations",
+            dimZh: "多元需求與衝突辨識", dimEn: "Multi-stakeholder Needs & Conflict Mapping",
+            s1Zh: "僅考慮開發團隊與業務主管意見，忽視其他角色。", s1En: "Only dev and sales views considered; others ignored.",
+            s3Zh: "訪談了第一線客服，但未納入外部客戶情緒與法規合規需求。", s3En: "Frontline staff interviewed, missing customer emotion and legal needs.",
+            s5Zh: "建立完整的多元利害關係人期望矩陣，並針對潛在衝突（如速度 vs. 法律責任）完成跨部門會簽。", s5En: "Full stakeholder matrix with cross-functional sign-off on conflicts.",
+            tipZh: "將受影響族群與法務底線納入期望矩陣。", tipEn: "Include affected groups and legal baselines in stakeholder matrix."
+          },
+          {
+            id: "1.3", weight: 25, clause: "ISO 42001 Cl. 4.3", roleZh: "法務長", roleEn: "Chief Legal Officer",
+            nameZh: "系統邊界排除項", nameEn: "System Scope Exclusions",
+            dimZh: "禁止行為與排除清單", dimEn: "Prohibited Behaviors & Exclusion List",
+            s1Zh: "未設定任何禁止事項，由模型完全自主生成輸出。", s1En: "No exclusions defined; model generates outputs unrestricted.",
+            s3Zh: "有口頭宣導不可承諾賠償，但系統未做程式碼層級的規則阻斷。", s3En: "Verbal warnings exist, but no code-level guardrail blocking.",
+            s5Zh: "白紙黑字明定排除清單，並部署關鍵詞攔截引擎，100% 杜絕未授權法律承諾。", s5En: "Written exclusion list enforced via automated guardrail engine.",
+            tipZh: "部署負向提示與關鍵詞攔截規則。", tipEn: "Enforce negative prompts and keyword guardrails in code."
+          },
+          {
+            id: "1.4", weight: 25, clause: "Annex A.5.2", roleZh: "資安長", roleEn: "CISO",
+            nameZh: "極端邊界驗收度", nameEn: "Extreme Boundary Acceptance",
+            dimZh: "壓力測試與降級接管", dimEn: "Stress Testing & Graceful Fallback",
+            s1Zh: "僅使用封閉標準 Q&A 題庫進行展示性驗收。", s1En: "Accepted using only clean, standard demo Q&A sets.",
+            s3Zh: "納入部分真實客戶對話，但未模擬反諷與高壓情緒情境。", s3En: "Some real logs included, but lacking sarcasm or high-stress cases.",
+            s5Zh: "測試集包含 20% 以上非典型極端魔鬼案例，且優雅降級轉接真人機制經紅隊演練驗證無誤。", s5En: "20%+ extreme edge cases tested with verified human handoff.",
+            tipZh: "建立 20% 以上非典型魔鬼題庫並驗證轉接真人。", tipEn: "Include 20%+ adversarial edge cases and test human handoff."
+          }
+        ]
+      },
+      {
+        id: "Ch02", phase: "Plan", model: "RACI+H",
+        titleZh: "第 2 章：最高領導承諾與角色授權", titleEn: "Ch02: Top Leadership & Role Authorization",
+        tableZh: "AI 領導作用與角色授權成熟度評估量表", tableEn: "AI Leadership & Role Authorization Maturity Table",
+        gateDescZh: "總分達 80 分以上始認定組織具備成熟領導力", gateDescEn: "Score >= 80 confirms mature AI leadership & governance",
+        adviceLowZh: "存在政策真空風險！請立即由最高管理層簽署《AI 治理最高方針》，成立跨部門委員會並落實 RACI+H 當責矩陣。",
+        adviceMidZh: "已有書面方針但缺乏實質裁決權或 (+H) 人機把關點，建議強化委員會預算否決權與安全疑慮通報保護。",
+        adviceHighZh: "領導力與當責架構健全，建議定期演練 EN 18286 法規合規專責人員向董事會直報之通報鏈。",
+        items: [
+          {
+            id: "2.1", weight: 25, clause: "Cl. 5.1 / 5.2", roleZh: "執行長", roleEn: "CEO",
+            nameZh: "最高方針頒布與對齊", nameEn: "AI Policy & Strategic Alignment",
+            dimZh: "策略對齊度", dimEn: "Strategic Alignment",
+            s1Zh: "無任何正式 AI 治理方針，僅由個別部門口頭指示或各自為政。", s1En: "No formal AI policy; fragmented verbal directives only.",
+            s3Zh: "已發布書面政策，但未與企業核心業務目標深度對齊，全員宣導不足。", s3En: "Written policy exists, but misaligned with strategy and poorly communicated.",
+            s5Zh: "董事會或執行長正式簽署頒布《AI 治理最高方針》，全面對齊營運戰略並全員宣導。", s5En: "Board/CEO signed AI Policy aligned with strategy and communicated company-wide.",
+            tipZh: "由最高層正式簽署並全員公告 AI 治理方針。", tipEn: "Issue CEO/Board-signed AI Policy aligned to corporate strategy."
+          },
+          {
+            id: "2.2", weight: 25, clause: "Cl. 5.3 / A.3.2", roleZh: "委員會召集人", roleEn: "Committee Chair",
+            nameZh: "跨部門治理組織賦權", nameEn: "Cross-Functional Governance Empowerment",
+            dimZh: "組織決策權限", dimEn: "Decision Authority",
+            s1Zh: "未設立跨部門治理組織，專案立案與採購無專責決策單位把關。", s1En: "No cross-functional governance body; unvetted project launches.",
+            s3Zh: "設有治理小組，但僅具諮詢性質，缺乏預算審核與專案終止之實質裁決權。", s3En: "Advisory group exists without budget or termination authority.",
+            s5Zh: "正式成立跨部門「AI 治理委員會」，具備實質核准、預算否決與安全防線裁決權限。", s5En: "Formal AI Governance Committee with approval, budget veto, and stop-gate authority.",
+            tipZh: "賦予治理委員會專案准入與預算否決實權。", tipEn: "Empower committee with real project gating and budget veto rights."
+          },
+          {
+            id: "2.3", weight: 25, clause: "Annex A.2 / A.3", roleZh: "營運長", roleEn: "COO",
+            nameZh: "RACI+H 權責與人為把關", nameEn: "RACI+H & Human-in-the-Loop",
+            dimZh: "當責與人機協同", dimEn: "Accountability & HITL",
+            s1Zh: "專案角色模糊，無正式責任矩陣，出事時互相推託。", s1En: "Unclear roles; no responsibility matrix; blame-shifting on incidents.",
+            s3Zh: "定義一般性專案職掌，但未明確規範「人在迴圈 (+H)」之強制覆核控制點。", s3En: "General roles defined, but missing mandatory HITL (+H) checkpoints.",
+            s5Zh: "所有 AI 專案 100% 簽核 RACI+H 權責矩陣，具名落實主管當責 (A) 與真人把關 (+H)。", s5En: "100% projects sign RACI+H matrix with named Accountable (A) & HITL (+H).",
+            tipZh: "為每項 AI 流程指派單一當責主管 (A) 與 +H 控制點。", tipEn: "Assign single Accountable owner (A) and +H review gates."
+          },
+          {
+            id: "2.4", weight: 25, clause: "Annex A.3.3", roleZh: "稽核室主任", roleEn: "Audit Director",
+            nameZh: "疑慮通報與當責閉環", nameEn: "Concern Reporting & Closure",
+            dimZh: "通報保護與當責", dimEn: "Whistleblower Protection & Closure",
+            s1Zh: "未建立任何安全疑慮通報程序，員工發現異常時不敢或無處通報。", s1En: "No concern reporting channel; staff fear or lack ways to report.",
+            s3Zh: "設有通用申訴信箱，但缺乏針對 AI 系統偏差之專屬受理流程與保護機制。", s3En: "Generic inbox exists, lacking AI-specific triage and protection.",
+            s5Zh: "建立制度化之「AI 異常與安全疑慮通報流程 (A.3.3)」，提供保護性管道並落實閉環改善。", s5En: "Institutionalized A.3.3 AI concern reporting with protection and closure.",
+            tipZh: "建立匿名且免責的 AI 異常疑慮通報專線。", tipEn: "Establish protected, anonymous AI concern reporting workflow."
+          }
+        ]
+      },
+      {
+        id: "Ch03", phase: "Plan", model: "COST",
+        titleZh: "第 3 章：可用資源配置與 TCO 預算", titleEn: "Ch03: Resource Allocation & TCO Budgeting",
+        tableZh: "AI 專案資源配置與 TCO 預算成熟度評估量表", tableEn: "AI Resource & TCO Budgeting Maturity Table",
+        gateDescZh: "總分達 80 分以上始准予續撥預算", gateDescEn: "Score >= 80 required for continued budget release",
+        adviceLowZh: "算力財務失控風險高！請立即於 API 閘道設定 80%/100% Token 硬熔斷，並實施大小模型分流以遏止 Opex 暴衝。",
+        adviceMidZh: "預算框架已具雛形，建議導入自動化 Model Router、清理向量庫冷熱資料，並將 FinOps 納入團隊培訓。",
+        adviceHighZh: "具備卓越 FinOps 與綠色算力控管，建議將節省之算力碳排數據整合進企業 ESG 永續報告書。",
+        items: [
+          {
+            id: "3.1", weight: 25, clause: "Annex A.4.5", roleZh: "資訊長", roleEn: "CIO",
+            nameZh: "算力階層分流度", nameEn: "Compute Tiering & Model Routing",
+            dimZh: "模型階層化與分流機制", dimEn: "Tiered Model Routing",
+            s1Zh: "所有任務全數採用單一高階雲端商業模型，無任何分流機制。", s1En: "All tasks routed to a single expensive flagship cloud LLM.",
+            s3Zh: "有區分大小模型，但依靠工程師主觀手動切換，缺乏動態路由機制。", s3En: "Manual model selection by engineers; no dynamic routing.",
+            s5Zh: "建立全自動任務複雜度路由器 (Model Router)，80% 基礎任務由地端輕量模型處理，僅 20% 高階任務調用頂級模型。", s5En: "Automated Model Router handling 80% routine tasks on lightweight models.",
+            tipZh: "導入複雜度路由器，避免大砲打小鳥。", tipEn: "Deploy automated Model Router to match task complexity."
+          },
+          {
+            id: "3.2", weight: 25, clause: "ISO 42001 Cl. 7.1", roleZh: "財務長", roleEn: "CFO",
+            nameZh: "Token 預算熔斷機制", nameEn: "Token Budget Circuit Breaker",
+            dimZh: "額度配置與異常防護", dimEn: "Quota & Anomaly Protection",
+            s1Zh: "全公司共用一張信用卡帳號且無上限，月底見帳單才知超支。", s1En: "Shared uncapped credit card; overspending discovered at month-end.",
+            s3Zh: "各部門有分配預算，但僅靠月報表檢討，缺乏程式碼層級之即時阻斷。", s3En: "Departmental budgets exist, but only reviewed monthly without hard caps.",
+            s5Zh: "部署 API 閘道即時額度監控，設定 80% 警示與 100% 自動熔斷，程式碼內建逾時與重試上限，杜絕死迴圈。", s5En: "API gateway real-time caps (80% alert, 100% circuit breaker) & retry limits.",
+            tipZh: "於 API 閘道設定部門硬上限與迴圈逾時機制。", tipEn: "Enforce API gateway hard caps and recursion timeouts."
+          },
+          {
+            id: "3.3", weight: 25, clause: "Annex A.4.3", roleZh: "永續長", roleEn: "CSO",
+            nameZh: "資料存儲與能耗管控", nameEn: "Storage Lifecycle & Energy Control",
+            dimZh: "向量資料庫與 ESG 能耗", dimEn: "Vector DB & ESG Energy",
+            s1Zh: "未經清洗即將歷史過期龐雜資料灌入向量庫，無除役機制。", s1En: "Raw outdated data dumped into vector DB without cleanup.",
+            s3Zh: "定期清理重複資料，但未評估向量檢索能耗與碳排放指標。", s3En: "Periodic deduplication, but no compute energy or carbon tracking.",
+            s5Zh: "落實向量庫冷熱資料分層儲存與定期瘦身，並建立算力能耗與 ESG 碳排盤查連動指標。", s5En: "Hot/cold vector tiering linked to ESG carbon footprint tracking.",
+            tipZh: "實施 RAG 資料瘦身與算力碳足跡盤查。", tipEn: "Prune stale vector indices and track compute carbon intensity."
+          },
+          {
+            id: "3.4", weight: 25, clause: "ISO 42001 Cl. 7.2", roleZh: "人資長", roleEn: "CHRO",
+            nameZh: "人員適任性與成本意識", nameEn: "Talent Competence & FinOps",
+            dimZh: "人才資格與提示工程技巧", dimEn: "Competence & Prompt FinOps",
+            s1Zh: "員工缺乏提示詞精簡技巧，習慣貼送長篇無效文字消耗大量 Token。", s1En: "Staff lack prompt discipline, sending bloated uncached contexts.",
+            s3Zh: "曾辦理一般生成式 AI 培訓，但未納入成本優化與提示詞緩存 (Caching) 教學。", s3En: "Basic AI training held, omitting cost optimization and caching.",
+            s5Zh: "建立全員成本意識型提示詞指引與標準範本庫，設有專職 FinOps 角色持續調優系統經濟性。", s5En: "Cost-aware prompt library and dedicated FinOps optimization role.",
+            tipZh: "推動成本意識型提示詞培訓與 Prompt Caching。", tipEn: "Train staff on cost-aware prompting and prompt caching."
+          }
+        ]
+      },
+      {
+        id: "Ch04", phase: "Plan", model: "PACE",
+        titleZh: "第 4 章：風險處置、衝擊評估與生命週期", titleEn: "Ch04: Risk Treatment, Impact & Lifecycle",
+        tableZh: "AI 專案風險處置與生命週期控制成熟度評估量表", tableEn: "AI Risk, Impact & Lifecycle Control Maturity Table",
+        gateDescZh: "每項權重 20%，總分達 80 分以上始准予進入下一生命週期階段", gateDescEn: "20% weight each; score >= 80 required to pass lifecycle gate",
+        adviceLowZh: "重大合規與社會衝擊隱患！請立即暫停高風險推進，補齊個人與社會衝擊評估 (A.5)、Stage-Gate 閘門與安全退役計畫。",
+        adviceMidZh: "風險架構已建立，建議強化 10 分鐘一鍵版本回滾演練，並將 EN 18286 健康、安全與基本人權動態評估納入生命週期。",
+        adviceHighZh: "風險與生命週期管控嚴密，具備完整人類救濟通道與安全退役 SOP，可穩健推進高價值商業應用。",
+        items: [
+          {
+            id: "4.1", weight: 20, clause: "Cl. 8.4 / A.5", roleZh: "法務長", roleEn: "CLO",
+            nameZh: "衝擊評估完整性", nameEn: "Impact Assessment Completeness",
+            dimZh: "個人與社會衝擊評鑑", dimEn: "Individual & Societal Impact",
+            s1Zh: "完全未評估對外部客戶或社會之衝擊，僅關注技術效益。", s1En: "No external or societal impact assessed; technical ROI focus only.",
+            s3Zh: "評估了個資隱私衝擊，但未深入分析演算法是否會對特定弱勢族群造成實質傷害。", s3En: "Privacy checked, but vulnerable group harm not analyzed.",
+            s5Zh: "建立明文規定之 AI 系統衝擊評估程序 (A.5.2)，完整涵蓋個人權利 (A.5.4) 與社會衝擊 (A.5.5)，並簽署正式衝擊評估報告。", s5En: "Formal A.5.2 impact assessment covering rights (A.5.4) & society (A.5.5).",
+            tipZh: "專案立案前強制完成個人權利與弱勢群體衝擊報告。", tipEn: "Mandate formal individual & societal impact assessment pre-launch."
+          },
+          {
+            id: "4.2", weight: 20, clause: "ISO 42001 Cl. 8.3", roleZh: "風控長", roleEn: "CRO",
+            nameZh: "風險處置可回溯復原性", nameEn: "Risk Treatment & Redress",
+            dimZh: "控制措施與救濟通道", dimEn: "Controls & Redress Channel",
+            s1Zh: "決策由 AI 完全黑箱判定，未提供任何人工介入或申訴平反管道。", s1En: "Black-box AI decisions with zero human override or appeal channel.",
+            s3Zh: "有客服受理爭議，但無法即時覆核或撤銷系統所做出的不良決策。", s3En: "Support handles complaints, but cannot promptly overturn AI outputs.",
+            s5Zh: "建立明確的「人在迴圈/ 人類介入決策迴圈複審機制」與客戶異議救濟通道，高風險決策具備 100% 人工可撤銷與更正能力。", s5En: "HITL review & redress workflow with 100% human override capability.",
+            tipZh: "為高風險決策建立 100% 人工覆核與申訴撤銷通道。", tipEn: "Ensure 100% human override and customer appeal mechanisms."
+          },
+          {
+            id: "4.3", weight: 20, clause: "Annex A.6.2", roleZh: "專案總監", roleEn: "Project Director",
+            nameZh: "生命週期階段閘門", nameEn: "Lifecycle Stage-Gates",
+            dimZh: "Stage-Gate 放行控制", dimEn: "Stage-Gate Release Control",
+            s1Zh: "開發至上線一線到底，各階段無正式審查與把關程序。", s1En: "Uncontrolled end-to-end deployment with no phase gates.",
+            s3Zh: "有上線前會議，但缺乏前置設計審查與測試驗證的量化放行準則。", s3En: "Pre-launch meeting exists, lacking quantitative gate criteria.",
+            s5Zh: "落實 Annex A.6.2 生命週期全階段管理，每階段設有跨部門簽核之放行閘門，未獲審查通過嚴禁進入下一階段。", s5En: "Full A.6.2 lifecycle Stage-Gates requiring cross-functional sign-off.",
+            tipZh: "於設計、驗證、部署節點設置強制性 Stage-Gate。", tipEn: "Enforce cross-functional Stage-Gates across all lifecycle phases."
+          },
+          {
+            id: "4.4", weight: 20, clause: "Annex A.6.1", roleZh: "資訊長", roleEn: "CIO",
+            nameZh: "系統應變與退場機制", nameEn: "Rollback & Decommissioning",
+            dimZh: "版本回滾與安全除役", dimEn: "Version Rollback & Safe Sunset",
+            s1Zh: "系統與既有系統高度耦合，發生重大錯誤時無法獨立停機或回退。", s1En: "Tightly coupled to ERP; cannot roll back or isolate on failure.",
+            s3Zh: "具備資料備份，但缺乏經過演練的模型一鍵回滾或安全降級程序。", s3En: "Backups exist, but one-click rollback / fallback untested.",
+            s5Zh: "程式碼與架構完整具備版本回滾 (Rollback) 與安全除役方案，能在 10 分鐘內完全切換為人工備援模式。", s5En: "Tested Rollback & sunset architecture; 10-min switch to manual backup.",
+            tipZh: "設計模組化架構，確保 10 分鐘內可回滾切換人工備援。", tipEn: "Decouple architecture for 10-minute rollback and manual fallback."
+          },
+          {
+            id: "4.5", weight: 20, clause: "EN 18286 Cl. 8.1/8.2/8.6", roleZh: "治理主管", roleEn: "Governance Lead",
+            nameZh: "全生命週期動態風險管理與安全退役處置", nameEn: "Dynamic Lifecycle Risk & Safe Retirement",
+            dimZh: "健康、安全、人權與安全退役", dimEn: "Health, Safety, Rights & Retirement",
+            s1Zh: "僅做一次性靜態評估且無退役機制。", s1En: "One-off static risk check only; no retirement plan.",
+            s3Zh: "具備階段性評估但未覆蓋人權與退役。", s3En: "Periodic reviews exist, omitting fundamental rights and retirement.",
+            s5Zh: "全生命週期迭代監控且建立完整退役封存標準作業程序（含殘餘風險核可、資料銷毀與稽查日誌封存）。", s5En: "Continuous risk iteration + full retirement SOP (residual risk sign-off, data purge, log archive).",
+            tipZh: "落實 EN 18286 殘餘風險核可與退役資料封存 SOP。", tipEn: "Implement EN 18286 residual risk sign-off and retirement SOP."
+          }
+        ]
+      },
+      {
+        id: "Ch05", phase: "Do", model: "SHIELD",
+        titleZh: "第 5 章：資料安全防禦與資訊揭露", titleEn: "Ch05: Data Firewall & Disclosure",
+        tableZh: "AI 資料安全防禦與資訊揭露成熟度評估量表", tableEn: "AI Data Security & Disclosure Maturity Table",
+        gateDescZh: "總分達 80 分以上始准予擴大模型資料串接範疇", gateDescEn: "Score >= 80 required to expand model data integration",
+        adviceLowZh: "營業秘密與個資外洩風險極高！請立即導入企業隔離租戶，封鎖未授權影子 AI，並部署自動化 PII 去機敏閘門。",
+        adviceMidZh: "已具備基礎封鎖與授權紀錄，建議全面升級端點 DLP 監控、自動化資料去機敏中繼引擎及 72 小時事件通報 SOP。",
+        adviceHighZh: "SHIELD 資料防火牆堅固，建議定期與法務共同稽核資料血統到期日與 EN 18286 附錄四技術文件更新。",
+        items: [
+          {
+            id: "5.1", weight: 25, clause: "ISO 42001 Cl. 8.1", roleZh: "資安長", roleEn: "CISO",
+            nameZh: "影子 AI 監控度", nameEn: "Shadow AI Monitoring & Control",
+            dimZh: "未授權工具阻絕能力", dimEn: "Unauthorized Tool Blocking",
+            s1Zh: "完全未監控員工使用外部 AI 工具之情況，任由基層私自外流資料。", s1En: "No visibility into staff use of external public AI tools.",
+            s3Zh: "有封鎖部分知名外部 AI 網站，但缺乏端點剪貼簿監控與替代方案支援。", s3En: "Some AI sites blocked, lacking DLP clipboard control or safe alternatives.",
+            s5Zh: "落實「疏堵並濟」，提供合規企業版隔離工具，並透過 EDR 與 DLP 即時阻斷非授權上傳。", s5En: "Enterprise isolated workspace provided + EDR/DLP blocking unauthorized uploads.",
+            tipZh: "提供合規企業沙盒並以 EDR/DLP 阻斷影子工具。", tipEn: "Provide isolated enterprise AI and block shadow tools via EDR/DLP."
+          },
+          {
+            id: "5.2", weight: 25, clause: "Annex A.7.2 / A.7.3", roleZh: "研發主管", roleEn: "R&D Lead",
+            nameZh: "資料去機敏與品質", nameEn: "Data Sanitization & Quality",
+            dimZh: "前處理與 PII 遮蔽", dimEn: "Preprocessing & PII Masking",
+            s1Zh: "未經任何去機敏處理，直接將包含個人資料與客戶合約之原文餵給模型。", s1En: "Raw PII and confidential contracts fed directly into models.",
+            s3Zh: "依靠員工手動搜尋取代關鍵字，容易遺漏且缺乏自動化遮蔽閘門。", s3En: "Manual redaction by staff; error-prone without automated gateway.",
+            s5Zh: "部署全自動資料去機敏中繼引擎，強制檢驗訓練與推論資料品質，確保個資與專利 100% 遮蔽。", s5En: "Automated sanitization middleware ensuring 100% PII & IP masking.",
+            tipZh: "於推論與訓練管線前部署自動 PII 去識別閘門。", tipEn: "Deploy automated PII/IP sanitization middleware before model calls."
+          },
+          {
+            id: "5.3", weight: 25, clause: "Annex A.7.4", roleZh: "法務長", roleEn: "CLO",
+            nameZh: "資料血統與版權", nameEn: "Data Lineage & Copyright",
+            dimZh: "來源授權與版本追溯", dimEn: "Provenance & License Traceability",
+            s1Zh: "訓練與行銷素材來源不明，缺乏授權紀錄，隨時面臨侵權訴訟。", s1En: "Unknown data/asset origins; high copyright infringement exposure.",
+            s3Zh: "有記錄主要資料集來源，但缺乏細部版本標籤與合約期限到期提醒。", s3En: "Major datasets logged, lacking granular version tags and expiry alerts.",
+            s5Zh: "建立完整之資料血統紀錄 (Data Lineage)，所有入庫資料皆具備清晰之合法商業授權憑證。", s5En: "Full Data Lineage with verified commercial license provenance.",
+            tipZh: "建立可稽核之 Data Lineage 與授權到期提醒。", tipEn: "Maintain auditable Data Lineage and license expiry tracking."
+          },
+          {
+            id: "5.4", weight: 25, clause: "Annex A.8.4 / A.8.5", roleZh: "合規處長", roleEn: "Compliance Head",
+            nameZh: "事件通報與揭露", nameEn: "Incident Notification & Disclosure",
+            dimZh: "外洩應變與利害關係人揭露", dimEn: "Breach Response & Transparency",
+            s1Zh: "發生洩密事件時消極隱匿，缺乏對外通報與主管機關申報程序。", s1En: "Concealing leaks; no external or regulatory notification SOP.",
+            s3Zh: "有通用資安通報流程，但缺乏針對 AI 模型特有資料洩露之專屬應變方案。", s3En: "Generic IT incident SOP, lacking AI-specific leak response.",
+            s5Zh: "建立文件化之 AI 事件通報機制 (A.8.4)，明定 72 小時法定通報流程，並定期發布透明度報告。", s5En: "Documented A.8.4 AI incident SOP with 72h reporting & transparency reports.",
+            tipZh: "建立 72 小時 AI 資料洩露通報與透明度報告。", tipEn: "Establish 72h AI incident notification and transparency reporting."
+          }
+        ]
+      },
+      {
+        id: "Ch06", phase: "Do", model: "SAFE",
+        titleZh: "第 6 章：全員負責任行為與組織文化", titleEn: "Ch06: Responsible Behavior & Culture",
+        tableZh: "全員 AI 負責任行為與組織文化成熟度評估量表", tableEn: "Responsible AI Behavior & Culture Maturity Table",
+        gateDescZh: "總分達 80 分以上始認定組織具備成熟可信賴文化", gateDescEn: "Score >= 80 confirms mature trustworthy AI culture",
+        adviceLowZh: "組織處於「全面放任」或「全面封殺」的鐘擺危機！請立即頒布紅黃綠燈《全員 AI 行為準則》，禁止未覆核 AI 直接用於人事考績。",
+        adviceMidZh: "已有行為準則但培訓與簽核落實度不足，建議導入每年 4 小時情境工作坊，並強化對外發布之人工簽核軌跡。",
+        adviceHighZh: "全員具備高水準 SAFE 文化與心理安全感，建議將優良人機協同案例納入內部表揚與知識庫。",
+        items: [
+          {
+            id: "6.1", weight: 25, clause: "Annex A.9.4", roleZh: "法務長", roleEn: "CLO",
+            nameZh: "準則完備與場景化", nameEn: "Contextualized Code of Conduct",
+            dimZh: "行為紅線與跑道清晰度", dimEn: "Redlines & Safe Runways",
+            s1Zh: "無任何書面行為準則，或僅有一刀切全面禁止之消極禁令。", s1En: "No written code, or blanket ban paralyzing productivity.",
+            s3Zh: "已發布一般性宣示政策，但缺乏針對業務情境之具體紅黃綠燈指引。", s3En: "High-level policy published, lacking traffic-light task guidance.",
+            s5Zh: "頒布場景化之《全員 AI 行為準則》，明確界定預期用途、禁用紅線與人為簽核標準。", s5En: "Contextualized Code of Conduct with clear traffic-light rules & redlines.",
+            tipZh: "制定紅黃綠燈情境指引，畫出紅線也給出跑道。", tipEn: "Publish traffic-light guidelines balancing safety and innovation."
+          },
+          {
+            id: "6.2", weight: 25, clause: "ISO 42001 Cl. 7.3", roleZh: "人資長", roleEn: "CHRO",
+            nameZh: "全員認知與常態培訓", nameEn: "Awareness & Ongoing Training",
+            dimZh: "宣導覆蓋率與適任考核", dimEn: "Training Coverage & Assessment",
+            s1Zh: "從未對全員舉辦 AI 倫理、隱私與責任使用之相關教育訓練。", s1En: "Zero company-wide AI ethics, privacy, or responsible use training.",
+            s3Zh: "新進同仁訓練中包含單次宣導，但缺乏常態性案例更新與考核評量。", s3En: "One-off onboarding mention; no ongoing case updates or testing.",
+            s5Zh: "全員每年完成至少 4 小時實務工作坊，完訓率達 100%，並通過情境式測驗。", s5En: "100% staff complete 4h+ annual practical workshops with scenario exams.",
+            tipZh: "推行每年 4 小時情境式 AI 倫理與法規測驗。", tipEn: "Mandate 4h+ annual scenario-based AI governance training."
+          },
+          {
+            id: "6.3", weight: 25, clause: "Annex A.9.2", roleZh: "營運主管", roleEn: "Operations Head",
+            nameZh: "當責歸屬與簽核機制", nameEn: "Human Accountability & Sign-off",
+            dimZh: "人為覆核與透明標註", dimEn: "Human Review & Attribution",
+            s1Zh: "允許直接對外發布 AI 產物，發生錯誤時將責任全數歸咎於系統。", s1En: "Unreviewed AI outputs published; errors blamed on the tool.",
+            s3Zh: "口頭要求同仁自行負責，但缺乏正式文件化之「人工覆核確認 (Sign-off)」程序。", s3En: "Verbal accountability only; no documented human sign-off trail.",
+            s5Zh: "落實「人為最終責任制」，重要對外文件與程式碼強制保留人機協同查核軌跡。", s5En: "Human final accountability enforced with documented verification trails.",
+            tipZh: "對外文件與代碼強制保留人機協同簽核軌跡。", tipEn: "Require documented human verification sign-off on external outputs."
+          },
+          {
+            id: "6.4", weight: 25, clause: "Cl. 7.4 / A.3.3", roleZh: "稽核主管", roleEn: "Audit Lead",
+            nameZh: "心理安全與疑慮通報", nameEn: "Psychological Safety & Reporting",
+            dimZh: "吹哨者保護與諮詢管道", dimEn: "Whistleblower Safety & Consultation",
+            s1Zh: "同仁發現 AI 偏差或誤用時不敢通報，內部充斥隱瞞與互相推託文化。", s1En: "Staff afraid to report AI bias or misuse; culture of concealment.",
+            s3Zh: "設有通報信箱，但同仁擔心遭受秋後算賬，使用率極低且缺乏回饋。", s3En: "Reporting box exists, but low trust and no feedback loop.",
+            s5Zh: "建立受保護之匿名疑慮通報與免責諮詢專線，對主動揭露風險之同仁給予正向保護。", s5En: "Protected anonymous reporting & consultation with positive reinforcement.",
+            tipZh: "保護主動揭露 AI 風險之同仁，建立正向回饋。", tipEn: "Protect and reward staff who proactively flag AI risks."
+          }
+        ]
+      },
+      {
+        id: "Ch07", phase: "Do", model: "GATE",
+        titleZh: "第 7 章：第三方工具與供應鏈管制", titleEn: "Ch07: Third-Party & Supply Chain Control",
+        tableZh: "第三方 AI 工具與供應鏈治理成熟度評估量表", tableEn: "Third-Party AI & Supply Chain Maturity Table",
+        gateDescZh: "總分達 80 分以上始准予續約或簽訂新採購案", gateDescEn: "Score >= 80 required for contract renewal or new procurement",
+        adviceLowZh: "外包供應鏈破口嚴重！請立即修訂主合約納入「零數據再訓練條款」、要求 AI-BOM 物料清單並停止無備援之外購專案。",
+        adviceMidZh: "已具備基礎合約條款，建議補強模型延遲與準確率之 AI-SLA、第四方底層依賴審查與 1 小時退場備援演練。",
+        adviceHighZh: "GATE 供應鏈防禦網完善，建議依據 EN 18286 Cl. 9.4 建立供應商模型重大變更即時通報機制。",
+        items: [
+          {
+            id: "7.1", weight: 25, clause: "Annex A.10.3", roleZh: "採購主管", roleEn: "Procurement Head",
+            nameZh: "供應商准入評鑑", nameEn: "Vendor Vetting & Qualification",
+            dimZh: "合規資格與資安查核", dimEn: "Compliance & Security Vetting",
+            s1Zh: "僅憑行銷文宣或價格決定採購，完全未審查廠商資安與 AI 治理能力。", s1En: "Purchased on price/marketing alone; zero AI governance vetting.",
+            s3Zh: "有要求廠商填寫資安問卷，但缺乏針對模型資料外洩與訓練條款之實質審核。", s3En: "Basic security questionnaire only; no model data/training audit.",
+            s5Zh: "實施穿透式 AI 供應鏈審查，要求出具第三方獨立稽核報告與驗證。", s5En: "Deep supply chain vetting requiring independent audit/certification.",
+            tipZh: "招標前強制審查供應商 ISO 42001/27001 與 AI-BOM。", tipEn: "Require third-party audit reports and AI-BOM prior to procurement."
+          },
+          {
+            id: "7.2", weight: 25, clause: "Annex A.10.2", roleZh: "法務主管", roleEn: "Legal Head",
+            nameZh: "合約約束與數據主權", nameEn: "Contractual Data Sovereignty",
+            dimZh: "零再訓練與違約賠償", dimEn: "Zero-Retraining & Liability",
+            s1Zh: "直接簽署廠商制式條款，默認廠商有權使用公司數據進行二次訓練。", s1En: "Signed vendor standard ToS allowing secondary model training.",
+            s3Zh: "合約包含一般性保密協議 (NDA)，但未明確定義 AI 資料模型訓練之專屬禁令。", s3En: "Generic NDA present, lacking explicit AI retraining prohibition.",
+            s5Zh: "合約白紙黑字嚴格禁止數據留存與再訓練，並明定實質高額懲罰性違約金與連帶賠償。", s5En: "Explicit zero-retention/zero-retraining clauses with heavy penalties.",
+            tipZh: "在 MSA 合約明定零數據再訓練條款與懲罰性賠償。", tipEn: "Mandate zero-retraining clauses and liability in MSA contracts."
+          },
+          {
+            id: "7.3", weight: 25, clause: "ISO 42001 Cl. 8.1", roleZh: "資訊長", roleEn: "CIO",
+            nameZh: "AI-SLA 與業務連續性", nameEn: "AI-SLA & Business Continuity",
+            dimZh: "推理指標與備援退場", dimEn: "Latency/Accuracy SLA & Exit",
+            s1Zh: "僅約定傳統主機在線率，無推理延遲、準確率指標，且無任何備援方案。", s1En: "Uptime-only SLA; no latency/accuracy metrics or fallback plan.",
+            s3Zh: "有約定推理響應時間，但缺乏第四方依賴通報機制與切換地端之應變演練。", s3En: "Latency SLA exists, lacking 4th-party alerts and local fallback drills.",
+            s5Zh: "建立涵蓋延遲、漂移、中斷之完整 AI-SLA，具備雙軌自動容錯備援與 1 小時退場程序。", s5En: "Full AI-SLA (latency/drift/outage) with auto-failover & 1h exit plan.",
+            tipZh: "訂定模型延遲與準確率 SLA，並預備地端備援模型。", tipEn: "Define latency/accuracy SLAs and maintain local failover models."
+          },
+          {
+            id: "7.4", weight: 25, clause: "Annex A.10.4", roleZh: "營運主管", roleEn: "Operations Head",
+            nameZh: "客戶揭露與負責任提供", nameEn: "Customer Disclosure & Redress",
+            dimZh: "透明標示與救濟申訴", dimEn: "Transparency & Appeal Channel",
+            s1Zh: "對客戶刻意隱瞞使用第三方 AI 之事實，發生錯誤時企圖推託免責。", s1En: "Concealing third-party AI use; shifting blame on errors.",
+            s3Zh: "於官網有通用免責宣告，但缺乏針對具體業務之限制說明與人工覆核管道。", s3En: "Generic website disclaimer; no task-specific limits or human review.",
+            s5Zh: "對客戶主動揭露 AI 輔助範疇與適用限制手冊，落實 100% 人工救濟，定期發布透明度報告。", s5En: "Proactive AI scope/limit disclosure, 100% human redress & reports.",
+            tipZh: "向客戶清楚揭露第三方 AI 輔助範疇與人工救濟。", tipEn: "Disclose third-party AI scope and provide human redress channels."
+          }
+        ]
+      },
+      {
+        id: "Ch08", phase: "Do", model: "CLEAR",
+        titleZh: "第 8 章：演算法透明度與可信賴特徵", titleEn: "Ch08: Explainability & Trustworthy AI",
+        tableZh: "演算法透明度與可信賴特徵成熟度評估量表", tableEn: "Algorithm Transparency & Trustworthiness Table",
+        gateDescZh: "總分達 80 分以上始認定具備可信賴上市資格", gateDescEn: "Score >= 80 required for trustworthy commercial deployment",
+        adviceLowZh: "演算法黑箱與歧視訴訟風險極高！請立即凍結全自動高風險決策，導入 ISO TR 24027 偏誤檢定與 SHAP 局部歸因。",
+        adviceMidZh: "已具備基礎統計與全局解釋，建議補齊單筆決策反事實推演 (Counterfactuals) 與 24 小時真人覆核救濟通道。",
+        adviceHighZh: "CLEAR 透明與公平性護城河穩固，可將即時特徵歸因報表包裝為客戶信任賣點。",
+        items: [
+          {
+            id: "8.1", weight: 25, clause: "Annex C.2.2", roleZh: "資料架構師", roleEn: "Data Architect",
+            nameZh: "數據偏誤檢驗度", nameEn: "Data Bias Inspection",
+            dimZh: "代表性與子群體公平", dimEn: "Representativeness & Subgroup Fairness",
+            s1Zh: "直接使用未經檢驗之歷史數據進行訓練，完全未分析子群體覆蓋率與偏誤。", s1En: "Trained on raw historical data with zero subgroup bias checks.",
+            s3Zh: "有計算一般統計分佈，但缺乏針對受保護特徵之量化公平性檢定（如五分之四法則）。", s3En: "Basic stats checked, lacking quantitative fairness tests (4/5ths rule).",
+            s5Zh: "實施全生命週期資料偏誤稽核 (ISO TR 24027)，具備自動化去偏與樣本平衡技術。", s5En: "Full lifecycle ISO TR 24027 bias audit with automated debiasing.",
+            tipZh: "導入五分之四公平性檢定與代理變數剔除。", tipEn: "Apply 4/5ths fairness testing and remove proxy variables."
+          },
+          {
+            id: "8.2", weight: 25, clause: "Annex C.2.3", roleZh: "技術長", roleEn: "CTO",
+            nameZh: "局部特徵可解釋性", nameEn: "Local Feature Explainability",
+            dimZh: "單筆決策歸因能力", dimEn: "Per-Decision Attribution",
+            s1Zh: "完全採用端到端黑箱架構，連技術人員亦無法指出單筆決策之特徵貢獻度。", s1En: "Pure black-box model; even engineers cannot explain single outputs.",
+            s3Zh: "具備全局特徵重要性排名，但缺乏單筆決策之局部歸因（如 SHAP 值）即時分析能力。", s3En: "Global feature importance only; no real-time local SHAP/LIME logs.",
+            s5Zh: "每一筆高影響決策皆即時輸出 SHAP/LIME 權重分解，並保留完整的特徵日誌。", s5En: "Real-time SHAP/LIME attribution generated and logged per decision.",
+            tipZh: "為高風險決策部署即時 SHAP/LIME 局部歸因。", tipEn: "Deploy real-time SHAP/LIME local attribution for key decisions."
+          },
+          {
+            id: "8.3", weight: 25, clause: "Annex A.8.2", roleZh: "業務主管", roleEn: "Business Lead",
+            nameZh: "人類語意轉譯度", nameEn: "Human-Readable Translation",
+            dimZh: "業務語言轉化與透明", dimEn: "Business Language Clarity",
+            s1Zh: "僅向客戶或應徵者輸出數學代碼或機器分數，拒絕提供任何具體文字理由。", s1En: "Outputs raw risk scores/codes with no human explanation.",
+            s3Zh: "提供通用性罐頭說明，但無法針對個別對象之特徵提供客製化決策理由。", s3En: "Generic canned reasons; not tailored to individual case features.",
+            s5Zh: "系統自動將特徵貢獻度轉化為流暢易懂的商業原因清單，並主動揭露潛在局限性。", s5En: "Auto-translates feature weights into clear business reasons & limits.",
+            tipZh: "將技術歸因權重轉譯為客戶聽得懂的商業理由。", tipEn: "Translate technical attributions into plain business explanations."
+          },
+          {
+            id: "8.4", weight: 25, clause: "Cl. 8.3 & Annex C", roleZh: "風控長", roleEn: "CRO",
+            nameZh: "反事實推演與救濟", nameEn: "Counterfactuals & Redress",
+            dimZh: "翻轉路徑與真人複審", dimEn: "Reversal Path & Human Review",
+            s1Zh: "決策不可逆且無救濟管道，客戶或員工若遭誤判完全無申訴平反機會。", s1En: "Irreversible decisions; zero appeal or human review path.",
+            s3Zh: "設有人工申訴信箱，但處理流程冗長且缺乏基於數據之反事實改善建議。", s3En: "Slow manual appeal inbox; no data-driven counterfactual guidance.",
+            s5Zh: "通知書檢附具體反事實推演改善指標，並配備「24 小時真人覆核閉環救濟機制」。", s5En: "Includes counterfactual improvement paths + 24h human review closure.",
+            tipZh: "提供反事實翻轉建議並建立 24 小時真人覆核。", tipEn: "Provide counterfactual guidance and 24h human review appeals."
+          }
+        ]
+      },
+      {
+        id: "Ch09", phase: "Check", model: "METRIC",
+        titleZh: "第 9 章：成效監督測量與日誌追蹤", titleEn: "Ch09: Performance Monitoring & Logging",
+        tableZh: "AI 系統監視量測與日誌稽核成熟度評估量表", tableEn: "AI Monitoring, Measurement & Logging Maturity Table",
+        gateDescZh: "總分達 80 分以上始認定具備成熟數據治理與監控能力", gateDescEn: "Score >= 80 confirms mature MLOps monitoring & audit logging",
+        adviceLowZh: "處於「盲目巡航」危險狀態！請立即建立 PSI/KS 模型漂移探針與 WORM 不可篡改全鏈路日誌，並設置自動熔斷接管。",
+        adviceMidZh: "已監控基礎數據，建議補齊事前基準線 Net ROI 因果歸因儀表板、1 年以上 WORM 日誌留存與 10 秒自動降級切換。",
+        adviceHighZh: "METRIC 數位駕駛艙完善，完全對接 EN 18286 上市後監控 (Art. 72) 與嚴重事件 15 天法定通報要求。",
+        items: [
+          {
+            id: "9.1", weight: 25, clause: "Cl. 9.1 & Annex C", roleZh: "營運分析主管", roleEn: "Analytics Lead",
+            nameZh: "商業價值量測度", nameEn: "Business Value & ROI Measurement",
+            dimZh: "ROI 與基準線分析", dimEn: "ROI & Baseline Attribution",
+            s1Zh: "完全未量化商業價值，僅依靠使用者主觀印象或以系統登入次數充數。", s1En: "No value quantified; relies on vanity metrics or anecdotes.",
+            s3Zh: "有記錄工時節省數據，但缺乏事前基準線對比與淨財務投資回報 (Net ROI) 精算。", s3En: "Hours saved tracked, lacking pre-launch baseline and Net ROI.",
+            s5Zh: "建立全生命週期效益儀表板，具備嚴謹基準線因果歸因分析，即時呈現財務與人效淨回報。", s5En: "Full value dashboard with baseline causal attribution & Net ROI.",
+            tipZh: "建立事前基準線與 Net ROI 因果歸因儀表板。", tipEn: "Track pre-launch baselines and causal Net ROI dashboards."
+          },
+          {
+            id: "9.2", weight: 25, clause: "Annex A.6.2.6", roleZh: "資料架構師", roleEn: "Data Architect",
+            nameZh: "模型漂移監控力", nameEn: "Model Drift Detection",
+            dimZh: "特徵漂移與動態感測", dimEn: "Feature Drift & Auto Alerts",
+            s1Zh: "僅監控傳統伺服器 CPU/RAM，對模型資料漂移與準確率衰退完全無感。", s1En: "CPU/RAM monitoring only; blind to data/concept drift.",
+            s3Zh: "有定期人工抽檢模型準確率，但缺乏自動化統計檢定（如 PSI、KS）即時告警機制。", s3En: "Manual accuracy spot-checks; no automated PSI/KS drift alerts.",
+            s5Zh: "部署 MLOps 自動化監控探針，即時偵測特徵分佈與信心度漂移，並具備自動警報與工單排程。", s5En: "Automated MLOps probes (PSI/KS) triggering alerts & retraining tickets.",
+            tipZh: "部署 PSI/KS 統計漂移探針，設定自動重訓告警。", tipEn: "Deploy automated PSI/KS drift probes with retraining triggers."
+          },
+          {
+            id: "9.3", weight: 25, clause: "Annex A.6.2.8", roleZh: "資安專家", roleEn: "Security Specialist",
+            nameZh: "日誌完整與防篡改", nameEn: "Immutable Log Integrity",
+            dimZh: "全鏈路日誌與證據力", dimEn: "End-to-End WORM Logs",
+            s1Zh: "日誌破碎散落，未記錄 Prompt 與特徵快照，保存期限短且容易遭竄改覆蓋。", s1En: "Fragmented short-lived logs; no prompts, versions, or tamper protection.",
+            s3Zh: "記錄主要推論結果，但缺乏版本關聯與 WORM 防篡改技術，法定追溯性不足。", s3En: "Outputs logged, lacking model version links and WORM immutability.",
+            s5Zh: "實施 WORM 集中式合規日誌架構，完整封裝 Prompt、Output、版本號與時間戳記，保存 1 年以上。", s5En: "Centralized WORM logs capturing prompt, output, version & timestamp (1y+).",
+            tipZh: "建置 WORM 防篡改日誌，保留版本號與時間戳記。", tipEn: "Implement WORM immutable logging with model version & timestamps."
+          },
+          {
+            id: "9.4", weight: 25, clause: "Cl. 9.1 & Annex A.6", roleZh: "資訊長", roleEn: "CIO",
+            nameZh: "自動熔斷與人機接管", nameEn: "Auto Circuit Breaker & Takeover",
+            dimZh: "安全閥值與降級應變", dimEn: "Safety Thresholds & Fallback",
+            s1Zh: "無任何安全熔斷機制，模型帶病運行釀成事故全由人工事後被動救火。", s1En: "No circuit breaker; degraded models run until major failure.",
+            s3Zh: "設有錯誤率告警，但需人工手動切換開關，缺乏自動化優雅降級與分流程序。", s3En: "Error alerts exist, requiring manual switchover without auto-fallback.",
+            s5Zh: "設定多階層自動熔斷機制，當漂移或錯誤超標時，系統於 10 秒內自動無縫切換真人審核。", s5En: "Multi-tier auto circuit breaker switching to human review within 10s.",
+            tipZh: "設定錯誤與漂移閥值，10 秒內自動切換真人審核。", tipEn: "Configure auto circuit breakers with 10s human takeover."
+          }
+        ]
+      },
+      {
+        id: "Ch10", phase: "Check", model: "AUDIT",
+        titleZh: "第 10 章：內部稽核與自我查核機制", titleEn: "Ch10: Internal Audit & Self-Check",
+        tableZh: "AI 系統內部稽核與自我查核成熟度評估量表", tableEn: "AI Internal Audit & Self-Check Maturity Table",
+        gateDescZh: "總分達 80 分以上始認定具備迎戰外部驗證資格", gateDescEn: "Score >= 80 confirms readiness for external certification audit",
+        adviceLowZh: "內部存在嚴重形式主義與未爆彈！請立即禁止開發者自稽自審，組建具備技術穿透力的獨立稽核組並強制執行 CAPA 根因改善。",
+        adviceMidZh: "已具備稽核框架但偏向書面表單審查，建議導入 Docker 映像檔 Hash 比對、紅隊穿透抽測與 30 天內 CAPA 覆核循環。",
+        adviceHighZh: "AUDIT 自我免疫系統強健，具備穿透式證據查驗與 EN 18286 Cl. 9.7 不符合處置能力，可自信迎接外部驗證。",
+        items: [
+          {
+            id: "10.1", weight: 25, clause: "Cl. 9.2.1 / 9.2.2", roleZh: "主導稽核員", roleEn: "Lead Auditor",
+            nameZh: "稽核計畫與標準對齊", nameEn: "Audit Plan & Standard Alignment",
+            dimZh: "範疇覆蓋率與全要素", dimEn: "Scope Coverage & Completeness",
+            s1Zh: "未曾制定正式 AI 內部稽核計畫，或僅以傳統 IT 檢查表敷衍塞責。", s1En: "No formal AI audit plan, or generic IT checklist used.",
+            s3Zh: "已涵蓋 ISO 42001 正文條文，但缺乏對 Annex 各項專屬技術控制之實質抽查。", s3En: "Covers main clauses, lacking deep Annex A technical control sampling.",
+            s5Zh: "制定貫穿全生命週期之全要素稽核計畫，完整覆蓋演算法、資料血統、外包與合規日誌。", s5En: "Full-lifecycle audit plan covering algorithms, lineage, vendors & logs.",
+            tipZh: "稽核計畫須覆蓋 ISO 42001 正文與 Annex 控制措施。", tipEn: "Align audit plan across full lifecycle and all Annex A controls."
+          },
+          {
+            id: "10.2", weight: 25, clause: "Cl. 7.2 & ISO 19011", roleZh: "稽核長", roleEn: "Chief Audit Exec",
+            nameZh: "稽核員適任性與獨立性", nameEn: "Auditor Competence & Impartiality",
+            dimZh: "客觀中立與專業資質", dimEn: "Objectivity & Technical Competence",
+            s1Zh: "稽核員完全不懂演算法與 MLOps，或由專案開發同仁自編自導自審。", s1En: "Auditors lack AI/MLOps skills, or devs audit their own work.",
+            s3Zh: "落實部門迴避，但稽核員僅能執行書面表單審查，無現場代碼與日誌穿透驗證能力。", s3En: "Independent on paper, but limited to document review without code checks.",
+            s5Zh: "組建跨領域聯合稽核組，稽核員具備專業合格證書，並獨立向董事會與執行長彙報。", s5En: "Certified cross-disciplinary audit team reporting directly to Board/CEO.",
+            tipZh: "組建跨領域認證稽核團隊，嚴禁開發者自稽自簽。", tipEn: "Deploy certified cross-domain auditors; strictly forbid self-audits."
+          },
+          {
+            id: "10.3", weight: 25, clause: "Annex A.6.2.8", roleZh: "資安專家", roleEn: "Security Specialist",
+            nameZh: "技術證據穿透查證度", nameEn: "Technical Evidence Penetration",
+            dimZh: "現場動態抽測能力", dimEn: "Live Sampling & Hash Verification",
+            s1Zh: "只查閱受稽單位提供之書面測試報告，從未進入生產環境調閱真實數據。", s1En: "Reviews paper test reports only; never inspects production runtime.",
+            s3Zh: "有調閱日誌截圖，但缺乏對容器映像檔 Hash 值與即時資料管線之實時核驗。", s3En: "Inspects log screenshots, lacking container hash and live pipeline checks.",
+            s5Zh: "實施穿透式實體抽樣與紅隊演練，現場比對代碼、資料集權限與特徵歸因日誌。", s5En: "Live production sampling, red teaming, hash & attribution log checks.",
+            tipZh: "現場抽驗生產環境容器 Hash、AI-BOM 與真實日誌。", tipEn: "Verify production container hashes, AI-BOM, and live logs on-site."
+          },
+          {
+            id: "10.4", weight: 25, clause: "ISO 42001 Cl. 10.1", roleZh: "合規處長", roleEn: "Compliance Head",
+            nameZh: "CAPA 循環追蹤實效", nameEn: "CAPA Closed-Loop Effectiveness",
+            dimZh: "根因分析與再驗證", dimEn: "Root Cause & Re-verification",
+            s1Zh: "稽核缺失無人追蹤，受稽部門口頭宣導即結案，缺失重複發生率極高。", s1En: "Findings untracked; closed via verbal reminders with repeat failures.",
+            s3Zh: "有開立矯正單，但多停留在表面處置，缺乏深入制度與技術底層之根因分析。", s3En: "CAPA tickets opened, but superficial fixes without root-cause depth.",
+            s5Zh: "嚴格實施五個為什麼 (5 Whys) 根因分析，缺失於 30 日內完成技術防呆與獨立覆核循環。", s5En: "5 Whys root-cause analysis with 30-day technical fix & re-verification.",
+            tipZh: "以 5 Whys 挖掘底層根因並於 30 天內獨立覆核。", tipEn: "Enforce 5 Whys root-cause CAPA with 30-day independent re-check."
+          }
+        ]
+      },
+      {
+        id: "Ch11", phase: "Check", model: "REVIEW",
+        titleZh: "第 11 章：管理審查的決策戰情室", titleEn: "Ch11: Management Review War Room",
+        tableZh: "高階管理審查與決策閉環成熟度評估量表", tableEn: "Management Review & Decision Closure Table",
+        gateDescZh: "總分達 80 分以上始准予簽發年度 AIMS 驗證報告", gateDescEn: "Score >= 80 required to sign off annual AIMS review report",
+        adviceLowZh: "管理審查淪為公關成果展！請立即強制彙整客觀負面輸入 (Cl. 9.3.2)、由執行長親自拍板汰除虧損模型，並建立具名督辦清單。",
+        adviceMidZh: "高階審查已具形式，建議打破部門預算僵固性、果斷執行不良模型除役 (Sunset)，並設定決議 30–60 天強制追蹤期限。",
+        adviceHighZh: "REVIEW 決策戰情室高效運轉，具備明確停損與資源重調度魄力，為商業躍升奠定堅實基石。",
+        items: [
+          {
+            id: "11.1", weight: 25, clause: "ISO 42001 Cl. 9.3.2", roleZh: "稽核長", roleEn: "Chief Audit Exec",
+            nameZh: "輸入完整性", nameEn: "Review Input Completeness",
+            dimZh: "客觀數據與全要素覆蓋", dimEn: "Objective Data & Full Coverage",
+            s1Zh: "完全未準備輸入資料，會議淪為各部門公關化成果展示與口頭匯報。", s1En: "No structured inputs; meeting becomes a PR vanity showcase.",
+            s3Zh: "涵蓋主要財務與稽核資料，但缺乏利害關係人投訴、風險更新與漂移損失分析。", s3En: "Basic financials/audits included, omitting complaints and drift losses.",
+            s5Zh: "嚴格依據 Clause 9.3.2 全要素準備數據包，真實揭露稽核缺失、財務超支與模型漂移。", s5En: "Full Cl. 9.3.2 data pack transparently exposing NCs, overruns & drift.",
+            tipZh: "強制呈報稽核缺失、漂移損失與財務超支實情。", tipEn: "Mandate full Cl. 9.3.2 inputs including NCs, drift & budget gaps."
+          },
+          {
+            id: "11.2", weight: 25, clause: "ISO 42001 Cl. 9.3.1", roleZh: "執行長", roleEn: "CEO",
+            nameZh: "戰略對齊與方針評估", nameEn: "Strategic Alignment & Policy Review",
+            dimZh: "最高決策參與度與適應性", dimEn: "Top Engagement & Adaptability",
+            s1Zh: "執行長與最高層未出席，由基層同仁代開，完全未評估 AI 方針之有效性。", s1En: "CEO absent; delegated to junior staff with no policy evaluation.",
+            s3Zh: "最高層出席聽取報告，但僅形式審查，未實質評估方針對外部法規與市場的適應度。", s3En: "Top management attends passively without substantive policy updates.",
+            s5Zh: "執行長親自主持決策，深度評估 AIMS 適當性，並依據出海戰略拍板修訂最高方針。", s5En: "CEO chairs war room, evaluates AIMS fitness & updates policy for market shifts.",
+            tipZh: "由執行長親自主持，依外部法規動態校準 AI 方針。", tipEn: "CEO chairs review to recalibrate AI policy against market/legal shifts."
+          },
+          {
+            id: "11.3", weight: 25, clause: "ISO 42001 Cl. 9.3.3", roleZh: "財務長", roleEn: "CFO",
+            nameZh: "資源重配置與除役魄力", nameEn: "Resource Reallocation & Sunset",
+            dimZh: "算力預算調度與及時停損", dimEn: "Dynamic Reallocation & Stop-Loss",
+            s1Zh: "預算僵固不變，對連續虧損或嚴重偏誤之模型不敢叫停，任由資源持續虛耗。", s1En: "Rigid budgets; failing models kept alive due to sunk-cost bias.",
+            s3Zh: "有調整部分軟硬體預算，但受限於部門人情，對不良專案退場猶豫不決。", s3En: "Minor budget tweaks, but politics stall decommissioning bad models.",
+            s5Zh: "建立果斷除役停損機制，果斷終止不良專案，並將預算算力動態重配至高價值專案。", s5En: "Decisive sunsetting of failing models & dynamic reallocation to winners.",
+            tipZh: "果斷除役虧損模型，將算力重配至高 ROI 專案。", tipEn: "Sunset failing models decisively and reallocate compute to high-ROI ones."
+          },
+          {
+            id: "11.4", weight: 25, clause: "ISO 42001 Cl. 9.3.3", roleZh: "營運長", roleEn: "COO",
+            nameZh: "決策產出與循環督辦", nameEn: "Actionable Outputs & Tracking",
+            dimZh: "當責指派與不可篡改紀錄", dimEn: "Named Owners & Audit Trail",
+            s1Zh: "僅有流水帳會議紀錄，無具體決策清單，無指派當責人，決議從未被落實追蹤。", s1En: "Vague minutes; no action list, named owners, or follow-up.",
+            s3Zh: "有列出行動項目，但未設定明確時限與驗收標準，後續追蹤時效嚴重落後。", s3En: "Action items listed without deadlines, acceptance criteria, or tracking.",
+            s5Zh: "產出具名當責之決議管制表，納入正式稽核列管，並完整保留高階親簽之審查紀錄。", s5En: "Signed decision tracker with named owners, deadlines & audit closure.",
+            tipZh: "產出具名當責、限期驗收且高階親簽之決議清單。", tipEn: "Issue signed decision tracker with named owners and deadlines."
+          }
+        ]
+      },
+      {
+        id: "Ch12", phase: "Act", model: "GROW",
+        titleZh: "第 12 章：商業變現與持續改善", titleEn: "Ch12: Commercialization & Continual Improvement",
+        tableZh: "AI 商業變現與持續改善成熟度評估量表", tableEn: "AI Commercialization & Continual Improvement Table",
+        gateDescZh: "總分達 80 分以上始認定具備全球商業擴張能力", gateDescEn: "Score >= 80 confirms readiness for global commercial scaling",
+        adviceLowZh: "切勿將未合規內部原型直接對外販售！請先完成 Provider 法規評定、取得 ISO 42001 驗證並建置後市場監督系統。",
+        adviceMidZh: "商業化基礎已具，建議將內部治理能力（SHIELD/CLEAR/COST）包裝為信任溢價賣點，並結合 ESG 低碳算力搶攻高端市場。",
+        adviceHighZh: "已達世界級負責任 AI 商業競爭力！建議善用 EN 18286 Annex ZA 與 Cl. 8.8 持續學習控制，加速全球市場擴張。",
+        items: [
+          {
+            id: "12.1", weight: 25, clause: "Cl. 10.2 & Annex C", roleZh: "執行長", roleEn: "CEO",
+            nameZh: "國際驗證與合規護城河", nameEn: "Certification & Trust Moat",
+            dimZh: "驗證資質與品牌資產化", dimEn: "Certification Brand Asset",
+            s1Zh: "未取得任何國際驗證，對外部法規（如歐盟 AI Act）處於盲目被動挨打狀態。", s1En: "No international certification; reactive to global regulations.",
+            s3Zh: "已完成內部管理系統建置，但尚未通過第三方正式驗證，品牌背書能力有限。", s3En: "Internal AIMS built, pending accredited third-party certification.",
+            s5Zh: "正式榮獲第三方頒發之 ISO/IEC 42001 國際驗證證書，並成功轉化為國際投標之絕對信任護城河。", s5En: "Accredited ISO/IEC 42001 certified, serving as a global bidding moat.",
+            tipZh: "取得第三方 ISO/IEC 42001 驗證作為出海護城河。", tipEn: "Achieve accredited ISO/IEC 42001 certification for market trust."
+          },
+          {
+            id: "12.2", weight: 25, clause: "Annex A.10.4", roleZh: "法務長", roleEn: "CLO",
+            nameZh: "提供者法規角色成熟度", nameEn: "Provider Compliance Readiness",
+            dimZh: "後市場監督與透明義務", dimEn: "Post-Market Monitoring & Transparency",
+            s1Zh: "未經提供者 (Provider) 合規評定，直接將內部實驗原型向外兜售，面臨重大違法風險。", s1En: "Selling internal prototypes without Provider conformity assessment.",
+            s3Zh: "具備技術手冊，但缺乏制度化之法定後市場監督管線與系統限制主動揭露程序。", s3En: "Technical manual exists, lacking post-market monitoring pipelines.",
+            s5Zh: "完備對外技術白皮書，建置全天候後市場監測與 100% 真人救濟平反通道，履行最高提供者責任。", s5En: "Full technical whitepaper, 24/7 post-market monitoring & human redress.",
+            tipZh: "對外提供服務須完備 Provider 技術文件與後市場監督。", tipEn: "Establish Provider technical files and post-market monitoring."
+          },
+          {
+            id: "12.3", weight: 25, clause: "PMBOK Value Delivery", roleZh: "商發副總", roleEn: "VP Business Dev",
+            nameZh: "治理產品化與商業變現", nameEn: "Trust Productization & Margin",
+            dimZh: "商業模式與信任溢價", dimEn: "Business Model & Trust Premium",
+            s1Zh: "AI 仍停留在純花錢之成本中心，只能靠低價削價競爭，完全無法實現治理溢價。", s1En: "AI remains a cost center stuck in low-margin price wars.",
+            s3Zh: "推出商用 AI 模組，但定價缺乏治理附加價值支撐，客戶黏著度與毛利水平一般。", s3En: "Commercial modules launched, but pricing lacks governance value-add.",
+            s5Zh: "成功將內部治理打包為旗艦商業產品，收取 50% 以上信任溢價，年增高額高毛利營收。", s5En: "Governance packaged into flagship offering commanding 50%+ trust premium.",
+            tipZh: "將可解釋性、零留存與安全防護打包為高毛利產品賣點。", tipEn: "Monetize explainability, zero-retention & safety as trust premium."
+          },
+          {
+            id: "12.4", weight: 25, clause: "Cl. 10.2 & ESG", roleZh: "永續長", roleEn: "CSO",
+            nameZh: "持續改善與雙軸永續", nameEn: "Continual Improvement & Twin ESG",
+            dimZh: "演進循環與綠色算力", dimEn: "Evolution Loop & Green Compute",
+            s1Zh: "拿到證書後系統停止迭代，忽視客戶反饋與資料漂移，技術優勢迅速喪失。", s1En: "Post-certification stagnation; ignoring feedback and model drift.",
+            s3Zh: "有定期維護更新，但缺乏與 ESG 綠色低碳算力結合之雙軸轉型戰略視野。", s3En: "Routine updates exist, lacking Twin AI+ESG green compute strategy.",
+            s5Zh: "建立全自動持續改善螺旋迴路，結合綠色算力與碳足跡追溯，達成商業利益與社會價值雙贏。", s5En: "Automated improvement loop + green compute carbon tracking for ESG bids.",
+            tipZh: "結合綠色低碳算力與持續學習，打造 AI+ESG 雙軸優勢。", tipEn: "Unite continual learning with green compute carbon reporting."
+          }
+        ]
+      }
+    ];
+
+const RADAR_LABELS = {
+      Ch01: { zh: "處境分析", en: "Context" },
+      Ch02: { zh: "領導授權", en: "Leadership" },
+      Ch03: { zh: "資源預算", en: "TCO & Cost" },
+      Ch04: { zh: "風險控制", en: "Lifecycle" },
+      Ch05: { zh: "資料防禦", en: "Data Shield" },
+      Ch06: { zh: "行為文化", en: "AI Culture" },
+      Ch07: { zh: "委外管制", en: "Supply Chain" },
+      Ch08: { zh: "透明解釋", en: "Explainability" },
+      Ch09: { zh: "監督日誌", en: "Monitoring" },
+      Ch10: { zh: "內部稽核", en: "Audit" },
+      Ch11: { zh: "管理審查", en: "Mgmt Review" },
+      Ch12: { zh: "商業改善", en: "Growth" }
+    };
+
+const MODEL_GUIDE = {
+      EDGE: {
+        zh: "以 PESTEL+S 掃描外部法規紅線，並透過「禁止行為排除清單」與 20% 以上極端魔鬼案例，守住系統上線前的安全邊界。",
+        en: "Scans external legal redlines (PESTEL+S) and enforces hard exclusion lists plus 20%+ adversarial edge-case testing before launch.",
+        bookZh: "詳見《企業的 AI 治理課》第 1 章（1.C–1.D）", bookEn: "See Chapter 1 (1.C–1.D) in the book"
+      },
+      "RACI+H": {
+        zh: "在傳統 RACI 權責矩陣上強制加入「人在迴圈 (+H)」覆核節點，確保高風險 AI 決策永遠由具名主管當責把關。",
+        en: "Extends RACI with mandatory Human-in-the-Loop (+H) gates so high-risk AI outputs always have named executive accountability.",
+        bookZh: "詳見《企業的 AI 治理課》第 2 章（2.C–2.D）", bookEn: "See Chapter 2 (2.C–2.D) in the book"
+      },
+      COST: {
+        zh: "透過大小模型動態分流（Model Router）、API Token 預算熔斷與冷熱資料瘦身，精算全生命週期總擁有成本 (TCO)。",
+        en: "Controls AI TCO via dynamic Model Routing, real-time API token circuit breakers, and RAG vector storage pruning.",
+        bookZh: "詳見《企業的 AI 治理課》第 3 章（3.C–3.D）", bookEn: "See Chapter 3 (3.C–3.D) in the book"
+      },
+      PACE: {
+        zh: "結合個人/社會衝擊評估、階段放行閘門 (Stage-Gate) 與 10 分鐘版本回滾及安全退役機制，管控全生命週期風險。",
+        en: "Manages lifecycle risk through impact assessments, cross-functional Stage-Gates, 10-minute rollback, and safe retirement SOPs.",
+        bookZh: "詳見《企業的 AI 治理課》第 4 章（4.C–4.D）", bookEn: "See Chapter 4 (4.C–4.D) in the book"
+      },
+      SHIELD: {
+        zh: "以企業隔離沙盒搭配端點 DLP 防堵影子 AI，並透過自動化 PII 去機敏與資料血統追溯守護核心資產。",
+        en: "Blocks Shadow AI via isolated sandboxes and DLP, while enforcing automated PII sanitization and auditable data lineage.",
+        bookZh: "詳見《企業的 AI 治理課》第 5 章（5.C–5.D）", bookEn: "See Chapter 5 (5.C–5.D) in the book"
+      },
+      SAFE: {
+        zh: "用紅黃綠燈場景化行為準則取代一刀切禁令，搭配常態培訓與匿名吹哨保護，建立全員負責任 AI 文化。",
+        en: "Replaces blanket bans with traffic-light conduct rules, ongoing training, and protected whistleblower channels.",
+        bookZh: "詳見《企業的 AI 治理課》第 6 章（6.C–6.D）", bookEn: "See Chapter 6 (6.C–6.D) in the book"
+      },
+      GATE: {
+        zh: "在供應商准入審查、MSA 零再訓練條款、AI-SLA 延遲指標與雙軌備援退場四道關卡，防堵第三方外包破口。",
+        en: "Secures third-party AI supply chains via vendor vetting, zero-retraining clauses, AI-SLAs, and 1-hour exit failover.",
+        bookZh: "詳見《企業的 AI 治理課》第 7 章（7.C–7.D）", bookEn: "See Chapter 7 (7.C–7.D) in the book"
+      },
+      CLEAR: {
+        zh: "整合 ISO TR 24027 偏誤檢定、SHAP 單筆特徵歸因、商業語意轉譯與反事實救濟，徹底打開演算法黑盒子。",
+        en: "Opens the algorithmic black box using bias audits, local SHAP attribution, plain-language reasons, and counterfactual appeals.",
+        bookZh: "詳見《企業的 AI 治理課》第 8 章（8.C–8.D）", bookEn: "See Chapter 8 (8.C–8.D) in the book"
+      },
+      METRIC: {
+        zh: "以 Net ROI 因果歸因、PSI/KS 模型漂移探針、WORM 防篡改日誌與 10 秒自動熔斷，打造數位營運駕駛艙。",
+        en: "Combines causal Net ROI, PSI/KS drift probes, WORM immutable logs, and 10s auto-takeover into an MLOps cockpit.",
+        bookZh: "詳見《企業的 AI 治理課》第 9 章（9.C–9.D）", bookEn: "See Chapter 9 (9.C–9.D) in the book"
+      },
+      AUDIT: {
+        zh: "由獨立跨領域稽核組穿透生產環境抽驗容器 Hash 與日誌，並透過 5 Whys 與 30 天 CAPA 覆核拆解未爆彈。",
+        en: "Deploys impartial cross-domain auditors for live hash/log sampling and 5-Whys CAPA closure within 30 days.",
+        bookZh: "詳見《企業的 AI 治理課》第 10 章（10.C–10.D）", bookEn: "See Chapter 10 (10.C–10.D) in the book"
+      },
+      REVIEW: {
+        zh: "由執行長親自主持管理審查戰情室，直面稽核缺失與漂移損失，果斷除役虧損模型並動態重配算力資源。",
+        en: "CEO-chaired management review war room enforcing objective Cl. 9.3.2 inputs, stop-loss sunsetting, and signed action tracking.",
+        bookZh: "詳見《企業的 AI 治理課》第 11 章（11.C–11.D）", bookEn: "See Chapter 11 (11.C–11.D) in the book"
+      },
+      GROW: {
+        zh: "取得 ISO 42001 國際驗證並完備 Provider 合規義務，將信任護城河與低碳綠色算力轉化為高毛利商業溢價。",
+        en: "Monetizes ISO 42001 certification, Provider compliance, and green compute into global trust premiums and continual growth.",
+        bookZh: "詳見《企業的 AI 治理課》第 12 章（12.C–12.D）", bookEn: "See Chapter 12 (12.C–12.D) in the book"
+      }
+    };
+
+const I18N = {
+      zh: {
+        appTitle: "企業 AI 治理成熟度高階診斷系統",
+        appSubtitle: "《企業的 AI 治理課》Ch01–Ch12 實戰配套工具 · ISO 42001 / EN 18286 對標",
+        demoBtn: "載入範例資料",
+        registerBtn: "組織註冊",
+        exportBtn: "匯出報告",
+        langToggle: "EN",
+        demoBanner: "目前為範例資料（僅供預覽功能，非貴公司真實數據）",
+        clearDemo: "一鍵清除並重新開始",
+        landBadge: "對應《企業的 AI 治理課》第 1～12 章完整量表 · 預估 10–15 分鐘",
+        landTitle: "用 49 項高階治理檢核，精準診斷企業 AI 落地風險與成熟度",
+        landDesc: "本工具彙整全書 PDCA 12 章節「成熟度評估量表」，對標 ISO/IEC 42001 與歐盟 EN 18286:2026，協助經營團隊盤點組織盲點、產出放行判定與具體行動處方。",
+        step1T: "登記組織資料", step1D: "填寫受評企業與角色，建立專屬報告抬頭",
+        step2T: "逐章分頁自評", step2D: "1–5 分刻度搭配 N/A 選項，切換自動存檔",
+        step3T: "取得診斷處方", step3D: "即時生成雷達圖、放行判定與顧問建議",
+        landThreshT: "統一放行門檻：",
+        tPass: "80 分以上：放行",
+        tCond: "70–79 分：有條件放行（需補處理說明）",
+        tFail: "70 分以下：退回",
+        ctaStart: "開始評估",
+        ctaReg: "先登記組織資料",
+        previewTag: "產出成果預覽 · 行動處方報告範例",
+        prevOrg: "範例企業：創緯智聯科技",
+        prevTitle: "高階 AI 治理診斷摘要",
+        prevBadge: "放行 (>=80)",
+        prevRxT: "優先處方：Ch05 資料防火牆 (SHIELD) · 有條件放行",
+        prevRxD: "建議立即部署自動化 PII 去機敏閘門並封鎖非授權影子 AI 工具，於 30 天內完成技術補強。",
+        prevFoot: "完成第 12 章後系統將自動產出專屬診斷報告，並支援 PDF 列印、JSON/CSV 匯出與提交給講師。",
+        overallTitle: "總體治理成熟度指數",
+        orgPrefix: "受評組織：",
+        orgEmpty: "尚未填寫（可點擊右上角註冊）",
+        progressTpl: (done, total, na) => `已完成 ${done} / ${total} 項` + (na ? `（含 N/A ${na} 項）` : ""),
+        autosaveText: "已啟用切換自動儲存",
+        backLanding: "回到說明首頁",
+        pdcaTitle: "PDCA 四階段構面均衡度",
+        pdcaSub: "對照 80 分放行門檻",
+        pdcaEmpty: "完成第一章自評後，此處將即時生成 PDCA 四階段均衡分析圖。",
+        radarTitle: "12 章節雷達分布",
+        radarEmpty: "完成第一章自評後，此處將即時生成您的組織治理雷達圖。",
+        legendSelf: "自評",
+        legendGate: "80分",
+        tabAssess: "單章分頁自評",
+        tabHeatmap: "12 章節熱力圖",
+        tabReport: "診斷結果與行動處方",
+        stepCounterTpl: (idx, total) => `第 ${idx} / ${total} 章`,
+        weightLbl: "權重",
+        reviewerLbl: "覆核簽章",
+        itemScoreLbl: "加權得分",
+        unscored: "待評分",
+        naLabel: "不確定 / 不適用 (N/A)",
+        naNote: "此項標記為 N/A，不計入本章分母（有效項目權重已自動常態化）",
+        scaleHint: "給分提示：1/3/5 分設有明確標準；若現況介於兩者描述之間，請選擇 2 分（局部嘗試）或 4 分（已制度化但尚未全面自動化覆核）。",
+        formulaNote: "計算式：有效項目加權得分常態化為 100 分制｜統一門檻：80 分以上「放行」、70–79 分「有條件放行（需補充說明處理方式）」、70 分以下「退回」。",
+        condInputLabel: "本章目前為「有條件放行 (70–79 分)」，請補充說明預計改善或補償控制方式：",
+        condInputPlaceholder: "例如：將於 30 天內由資訊長與法務完成 API 閘道熔斷規則與合約附約補簽...",
+        prevCh: "上一章（自動儲存）",
+        nextCh: "下一章（自動儲存）",
+        finishCh: "完成評估並查看診斷結果",
+        s1Tag: "1分 · 初始未建",
+        s3Tag: "3分 · 具備雛形",
+        s5Tag: "5分 · 成熟優化",
+        statusUnrated: "待評估",
+        statusPass: "放行 (80–100 分)",
+        statusCond: "有條件放行 (70–79 分)",
+        statusFail: "退回 (<70 分)",
+        gatePass: "放行 (>=80)",
+        gateCond: "有條件放行 (70–79)",
+        gateBlock: "退回 (<70)",
+        gateNa: "全章 N/A",
+        repSummaryTitle: "高階治理診斷結果與行動處方",
+        repWeakTitle: "優先改善瓶頸（低於 80 分構面與關鍵缺口）",
+        repAllChTitle: "12 章節成熟度總表與專家簡短建議",
+        repNoWeak: "恭喜！所有已評分章節均達 80 分以上「放行」標準，無低於 80 分之瓶頸。",
+        repTableCh: "章節 / 管理模型",
+        repTableScore: "得分",
+        repTableStatus: "放行判定",
+        repTableAdvice: "專家簡短建議與補充說明",
+        subTitle: "提交給老師（講師端實務需求收集）",
+        subPurpose: "資料用途說明：本回饋僅供課程講師（KP 黃國寶顧問團隊）彙整台灣企業推動 AI 治理之真實痛點與教學案例優化使用，絕不對外公開個別企業機密資訊。",
+        subNamed: "具名提交（附帶組織名稱與聯絡 Email，便於課後追蹤交流）",
+        subAnon: "匿名提交（自動遮罩企業與個人識別資訊，僅保留產業別與量表分數）",
+        subPainLabel: "最希望老師在課程中深入解答的治理痛點或實務問題（選填）：",
+        subPainPh: "例如：我們公司最困擾的是業務部門私下用外部 AI 寫報價單，想了解如何低成本落地...",
+        subBtn: "產出並提交講師端回饋封包",
+        subDoneMsg: "已生成講師端回饋封包（JSON），您可以直接下載回傳給老師，或點擊複製摘要貼入課堂表單。",
+        subDlBtn: "下載講師端回饋檔 (.json)",
+        subCopyBtn: "複製診斷摘要文字",
+        regPrivTitle: "資料收集與隱私保護說明",
+        regPrivDesc: "本系統所收集之組織名稱、產業別、聯絡資訊與自評分數，僅用於產出專屬 AI 治理診斷報告、課程教學統計分析及後續顧問追蹤服務；未經貴組織書面同意，絕不對外揭露或轉作其他商業用途。",
+        regConsentLbl: "我已閱讀並同意上述資料收集與使用說明（必填）",
+        regConsentErr: "請先勾選同意資料收集說明後再儲存。",
+        subConsentLbl: "我已確認上述資料用途說明，並同意將本次評估結果（依所選具名或匿名模式）提供給講師團隊存檔與研究使用。",
+        subConsentErr: "請先勾選同意資料收集說明後再產出回饋封包。",
+        toastSaved: "資料已儲存",
+        toastAutoSaved: "已自動儲存本章進度",
+        toastDemoLoaded: "已載入範例資料",
+        toastCleared: "已清除範例並重置評估",
+        toastCopied: "已複製診斷摘要到剪貼簿",
+        toastDownloaded: "檔案已下載"
+      },
+      en: {
+        appTitle: "Executive AI Governance Maturity Diagnostic",
+        appSubtitle: "Companion Tool for Corporate AI Governance · ISO 42001 / EN 18286",
+        demoBtn: "Load Sample Data",
+        registerBtn: "Organization",
+        exportBtn: "Export Report",
+        langToggle: "繁中",
+        demoBanner: "Sample Data Mode Active (For demonstration only — not your organization's real scores)",
+        clearDemo: "Clear & Start Fresh",
+        landBadge: "Covers Chapters 1–12 Full Maturity Tables · Est. 10–15 mins",
+        landTitle: "Diagnose Enterprise AI Risk & Governance Maturity Across 49 Controls",
+        landDesc: "Synthesizes all 12 PDCA Maturity Evaluation Tables aligned with ISO/IEC 42001 and EN 18286:2026 to uncover blind spots, verify release gates, and generate actionable prescriptions.",
+        step1T: "Register Profile", step1D: "Enter organization & role for report header",
+        step2T: "Paged Assessment", step2D: "1–5 scale + N/A option with auto-save",
+        step3T: "Get Prescriptions", step3D: "Instant radar chart, gates & expert advice",
+        landThreshT: "Unified Gate Thresholds:",
+        tPass: "80+: Pass",
+        tCond: "70–79: Conditional (Requires mitigation note)",
+        tFail: "<70: Blocked",
+        ctaStart: "Start Assessment",
+        ctaReg: "Register Organization First",
+        previewTag: "Output Preview · Sample Action Prescription",
+        prevOrg: "Sample Org: NexisVanguard Tech",
+        prevTitle: "Executive AI Governance Summary",
+        prevBadge: "Pass (>=80)",
+        prevRxT: "Priority: Ch05 Data Firewall (SHIELD) · Conditional",
+        prevRxD: "Deploy automated PII sanitization middleware and block Shadow AI endpoints within 30 days.",
+        prevFoot: "Upon finishing Ch12, the system automatically opens your full diagnostic report with PDF, JSON/CSV export & instructor submission.",
+        overallTitle: "Overall Governance Maturity Index",
+        orgPrefix: "Organization: ",
+        orgEmpty: "Not specified (click Organization above)",
+        progressTpl: (done, total, na) => `Completed ${done} / ${total} items` + (na ? ` (${na} N/A)` : ""),
+        autosaveText: "Auto-save on navigation enabled",
+        backLanding: "Back to Overview",
+        pdcaTitle: "PDCA Phase Balance",
+        pdcaSub: "Benchmarked against 80-pt gate",
+        pdcaEmpty: "Complete Chapter 1 to generate your live PDCA balance chart.",
+        radarTitle: "12-Pillar Maturity Radar",
+        radarEmpty: "Complete Chapter 1 to generate your organization's governance radar.",
+        legendSelf: "Self",
+        legendGate: "80-Pt",
+        tabAssess: "Paged Assessment",
+        tabHeatmap: "12-Chapter Heatmap",
+        tabReport: "Diagnosis & Prescriptions",
+        stepCounterTpl: (idx, total) => `Chapter ${idx} / ${total}`,
+        weightLbl: "Weight",
+        reviewerLbl: "Sign-off",
+        itemScoreLbl: "Weighted",
+        unscored: "Unrated",
+        naLabel: "Uncertain / N/A",
+        naNote: "Marked N/A: excluded from chapter denominator (remaining weights normalized)",
+        scaleHint: "Scoring Guide: 1, 3, and 5 have explicit anchors; choose 2 (partial/ad-hoc) or 4 (institutionalized but not fully automated) when between anchors.",
+        formulaNote: "Formula: Valid items normalized to 100 pts | Gates: 80+ Pass, 70–79 Conditional (note required), <70 Blocked.",
+        condInputLabel: "Conditional Pass (70–79): Specify your remediation or compensating control plan:",
+        condInputPlaceholder: "e.g., CIO & Legal will enforce API token circuit breakers within 30 days...",
+        prevCh: "Prev Chapter (Auto-save)",
+        nextCh: "Next Chapter (Auto-save)",
+        finishCh: "Finish & View Diagnosis",
+        s1Tag: "1 Pt · Initial",
+        s3Tag: "3 Pts · Defined",
+        s5Tag: "5 Pts · Mature",
+        statusUnrated: "Pending",
+        statusPass: "Pass (80–100)",
+        statusCond: "Conditional (70–79)",
+        statusFail: "Blocked (<70)",
+        gatePass: "Pass (>=80)",
+        gateCond: "Conditional (70–79)",
+        gateBlock: "Blocked (<70)",
+        gateNa: "All N/A",
+        repSummaryTitle: "Boardroom Governance Diagnosis & Action Prescriptions",
+        repWeakTitle: "Priority Bottlenecks (Chapters Below 80-Pt Gate)",
+        repAllChTitle: "12-Chapter Scorecard & Short Recommendations",
+        repNoWeak: "Excellent! All rated chapters meet the 80-pt Pass threshold.",
+        repTableCh: "Chapter / Model",
+        repTableScore: "Score",
+        repTableStatus: "Gate Status",
+        repTableAdvice: "Short Recommendation & Mitigation Note",
+        subTitle: "Submit to Instructor (Real-World Needs Collection)",
+        subPurpose: "Data Usage Notice: Submitted data is used solely by the instructor team to understand enterprise AI governance challenges and tailor course workshops. Confidential company identities are never published.",
+        subNamed: "Named Submission (includes organization name & email for follow-up)",
+        subAnon: "Anonymous Submission (masks company & personal identifiers; keeps industry & scores)",
+        subPainLabel: "Key governance pain points or questions for the instructor (optional):",
+        subPainPh: "e.g., How to curb Shadow AI usage in sales without slowing down quoting...",
+        subBtn: "Generate Instructor Feedback Package",
+        subDoneMsg: "Instructor feedback package (JSON) is ready. Download to send to your instructor or copy the summary text.",
+        subDlBtn: "Download Feedback (.json)",
+        subCopyBtn: "Copy Summary Text",
+        regPrivTitle: "Data Collection & Privacy Notice",
+        regPrivDesc: "Organization details, contact info, and assessment scores collected here are used solely to generate your diagnostic report, support course analytics, and provide optional advisory follow-up. Individual company data is never disclosed externally without consent.",
+        regConsentLbl: "I have read and agree to the Data Collection & Privacy Notice (Required)",
+        regConsentErr: "Please check the consent box before saving.",
+        subConsentLbl: "I acknowledge the data usage notice and consent to submitting this assessment (named or anonymous as selected) for instructor archival and research.",
+        subConsentErr: "Please check the consent box before generating the submission package.",
+        toastSaved: "Saved",
+        toastAutoSaved: "Chapter progress auto-saved",
+        toastDemoLoaded: "Sample data loaded",
+        toastCleared: "Sample data cleared",
+        toastCopied: "Summary copied to clipboard",
+        toastDownloaded: "File downloaded"
+      }
+    };
+
+    const STORAGE_KEY = "ai_gov_maturity_v5_standalone";
+    let state = {
+      lang: "zh",
+      view: "landing",
+      activeChapterId: "Ch01",
+      isDemo: false,
+      scores: {},
+      condNotes: {},
+      profile: { name: "", title: "", org: "", industry: "", email: "", consentAgreed: false, consentTimestamp: "" },
+      submitMode: "named",
+      painNote: "",
+      submittedReady: false
+    };
+
+    function injectStaticIcons() {
+      const pairs = [
+        ["icon-compass", "compass"], ["icon-sparkles", "sparkles"], ["icon-building", "building"],
+        ["icon-export", "exportIcon"], ["icon-globe", "globe"], ["icon-warn", "warn"],
+        ["icon-book-hero", "book"], ["icon-arrow-start", "arrowRight"], ["icon-reg-cta", "building"],
+        ["icon-autosave", "check"], ["icon-pdca-empty", "barChart"], ["icon-radar-empty", "radarIcon"],
+        ["icon-tt-book", "book"], ["icon-json", "fileJson"], ["icon-csv", "fileCsv"], ["icon-print", "printer"]
+      ];
+      pairs.forEach(([id, k]) => { const el = document.getElementById(id); if (el) el.innerHTML = ICONS[k]; });
+      document.querySelectorAll(".icon-close-btn").forEach(el => { el.innerHTML = ICONS.close; });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("ai_gov_maturity_v3");
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p === "object") {
+            state.scores = p.scores || {};
+            state.condNotes = p.condNotes || {};
+            state.profile = Object.assign(state.profile, p.profile || {});
+            state.lang = p.lang === "en" ? "en" : "zh";
+            state.isDemo = Boolean(p.isDemo);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang, isDemo: state.isDemo, scores: state.scores, condNotes: state.condNotes, profile: state.profile
+        }));
+      } catch (e) {}
+    }
+
+    function t(key) { return I18N[state.lang][key]; }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function getChapterStats(ch) {
+      let weightedSum = 0, validWeightSum = 0, rated = 0, naCount = 0;
+      ch.items.forEach(it => {
+        const val = state.scores[it.id];
+        if (val === "NA") naCount++;
+        else if (val >= 1 && val <= 5) { weightedSum += it.weight * (val / 5); validWeightSum += it.weight; rated++; }
+      });
+      const score = validWeightSum > 0 ? Math.round((weightedSum / validWeightSum) * 1000) / 10 : 0;
+      return { score, rated, naCount, total: ch.items.length, allNa: naCount === ch.items.length };
+    }
+
+    function getOverallStats() {
+      let totalItems = 0, ratedItems = 0, naItems = 0, chSum = 0, activeChCount = 0;
+      const phaseSums = { Plan: [], Do: [], Check: [], Act: [] };
+      const chStats = CHAPTERS.map(ch => {
+        const st = getChapterStats(ch);
+        totalItems += st.total; ratedItems += st.rated; naItems += st.naCount;
+        if (!st.allNa && st.rated > 0) { chSum += st.score; activeChCount++; phaseSums[ch.phase].push(st.score); }
+        return { ch, ...st };
+      });
+      const avg = (arr) => arr.length ? Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 10) / 10 : 0;
+      return {
+        overall: activeChCount ? Math.round((chSum / activeChCount) * 10) / 10 : 0,
+        ratedItems, naItems, doneItems: ratedItems + naItems, totalItems,
+        plan: avg(phaseSums.Plan), do: avg(phaseSums.Do), check: avg(phaseSums.Check), act: avg(phaseSums.Act),
+        chStats
+      };
+    }
+
+    function getGateBadge(score, rated, allNa) {
+      if (allNa) return { label: t("gateNa"), cls: "b-neutral" };
+      if (rated === 0) return { label: t("unscored"), cls: "b-neutral" };
+      if (score >= 80) return { label: t("gatePass"), cls: "b-pass" };
+      if (score >= 70) return { label: t("gateCond"), cls: "b-cond" };
+      return { label: t("gateBlock"), cls: "b-fail" };
+    }
+
+    function getOverallBand(score, ratedItems) {
+      if (ratedItems === 0) return { label: t("statusUnrated"), cls: "b-neutral" };
+      if (score >= 80) return { label: t("statusPass"), cls: "b-pass" };
+      if (score >= 70) return { label: t("statusCond"), cls: "b-cond" };
+      return { label: t("statusFail"), cls: "b-fail" };
+    }
+
+    function renderNativeCharts(stats) {
+      const hasData = stats.ratedItems > 0;
+      document.getElementById("pdca-empty").classList.toggle("hidden", hasData);
+      document.getElementById("pdca-svg-wrap").classList.toggle("hidden", !hasData);
+      document.getElementById("radar-empty").classList.toggle("hidden", hasData);
+      document.getElementById("radar-svg-wrap").classList.toggle("hidden", !hasData);
+      if (!hasData) return;
+
+      // 1. Native SVG Horizontal PDCA Bar Chart
+      const pdcaRows = [
+        { label: "Plan (01–04)", val: stats.plan, color: "#0F766E" },
+        { label: "Do (05–08)", val: stats.do, color: "#163A30" },
+        { label: "Check (09–11)", val: stats.check, color: "#B4833E" },
+        { label: "Act (12)", val: stats.act, color: "#059669" }
+      ];
+      let barSvg = '<svg viewBox="0 0 340 165" width="100%" height="185" xmlns="http://www.w3.org/2000/svg">';
+      // Vertical 80-pt gate dashed line: x from 92 to 312 (width 220 -> 80% = 92 + 176 = 268)
+      [0, 25, 50, 75, 100].forEach(tick => {
+        const tx = 92 + (tick / 100) * 216;
+        barSvg += `<line x1="${tx}" y1="10" x2="${tx}" y2="140" stroke="#F1EFEA" stroke-width="1"/>`;
+        barSvg += `<text x="${tx}" y="155" font-size="9" fill="#64748B" text-anchor="middle">${tick}</text>`;
+      });
+      pdcaRows.forEach((r, i) => {
+        const y = 18 + i * 31;
+        const bw = (Math.min(100, Math.max(0, r.val)) / 100) * 216;
+        barSvg += `<text x="84" y="${y + 13}" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="end">${r.label}</text>`;
+        barSvg += `<rect x="92" y="${y}" width="216" height="18" rx="5" fill="#F1F5F9"/>`;
+        barSvg += `<rect x="92" y="${y}" width="${bw}" height="18" rx="5" fill="${r.color}"/>`;
+        barSvg += `<text x="${Math.min(332, 96 + bw)}" y="${y + 13}" font-size="10" font-weight="700" fill="#0F2922">${r.val}</text>`;
+      });
+      const gateX = 92 + 0.8 * 216;
+      barSvg += `<line x1="${gateX}" y1="8" x2="${gateX}" y2="142" stroke="#B4833E" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      barSvg += '</svg>';
+      document.getElementById("pdca-svg-wrap").innerHTML = barSvg;
+
+      // 2. Native SVG 12-Chapter Radar Chart with 2-4 char key titles
+      const cx = 165, cy = 122, maxR = 82, n = CHAPTERS.length;
+      let rSvg = '<svg viewBox="0 0 330 245" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">';
+      // Rings
+      [25, 50, 75, 100].forEach(pct => {
+        const r = (pct / 100) * maxR;
+        const pts = CHAPTERS.map((_, i) => {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+          return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
+        }).join(" ");
+        rSvg += `<polygon points="${pts}" fill="none" stroke="#E5E0D8" stroke-width="1"/>`;
+      });
+      // Spokes & Labels
+      CHAPTERS.forEach((ch, i) => {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const x2 = cx + maxR * Math.cos(ang), y2 = cy + maxR * Math.sin(ang);
+        rSvg += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#E5E0D8" stroke-width="1"/>`;
+        const lx = cx + (maxR + 18) * Math.cos(ang), ly = cy + (maxR + 14) * Math.sin(ang);
+        const anchor = Math.abs(Math.cos(ang)) < 0.2 ? "middle" : (Math.cos(ang) > 0 ? "start" : "end");
+        const lbl = RADAR_LABELS[ch.id] ? RADAR_LABELS[ch.id][state.lang] : ch.id;
+        rSvg += `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" font-size="9.5" font-weight="600" fill="#0F2922" text-anchor="${anchor}">${lbl}</text>`;
+      });
+      // 80-pt Gate Polygon
+      const gatePts = CHAPTERS.map((_, i) => {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const r = 0.8 * maxR;
+        return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
+      }).join(" ");
+      rSvg += `<polygon points="${gatePts}" fill="none" stroke="#B4833E" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      // Data Polygon
+      const dataPts = stats.chStats.map((s, i) => {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const r = (Math.min(100, s.score) / 100) * maxR;
+        return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
+      }).join(" ");
+      rSvg += `<polygon points="${dataPts}" fill="rgba(15,118,110,0.22)" stroke="#0F766E" stroke-width="2"/>`;
+      stats.chStats.forEach((s, i) => {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const r = (Math.min(100, s.score) / 100) * maxR;
+        rSvg += `<circle cx="${(cx + r * Math.cos(ang)).toFixed(1)}" cy="${(cy + r * Math.sin(ang)).toFixed(1)}" r="3" fill="#0F2922"/>`;
+      });
+      rSvg += '</svg>';
+      document.getElementById("radar-svg-wrap").innerHTML = rSvg;
+    }
+
+    function renderStaticLabels() {
+      const map = {
+        "app-title": "appTitle", "app-subtitle": "appSubtitle", "lbl-demo-btn": "demoBtn",
+        "lbl-register-btn": "registerBtn", "lbl-export-btn": "exportBtn", "lbl-lang": "langToggle",
+        "lbl-demo-banner-text": "demoBanner", "lbl-clear-demo": "clearDemo",
+        "lbl-land-badge": "landBadge", "lbl-land-title": "landTitle", "lbl-land-desc": "landDesc",
+        "lbl-step1-t": "step1T", "lbl-step1-d": "step1D", "lbl-step2-t": "step2T", "lbl-step2-d": "step2D",
+        "lbl-step3-t": "step3T", "lbl-step3-d": "step3D", "lbl-land-thresh-title": "landThreshT",
+        "lbl-t-pass": "tPass", "lbl-t-cond": "tCond", "lbl-t-fail": "tFail",
+        "lbl-cta-start": "ctaStart", "lbl-cta-reg": "ctaReg", "lbl-preview-tag": "previewTag",
+        "lbl-prev-org": "prevOrg", "lbl-prev-title": "prevTitle", "lbl-prev-badge": "prevBadge",
+        "lbl-prev-rx-t": "prevRxT", "lbl-prev-rx-d": "prevRxD", "lbl-prev-foot": "prevFoot",
+        "lbl-overall-title": "overallTitle", "lbl-autosave-text": "autosaveText", "lbl-back-landing": "backLanding",
+        "lbl-pdca-title": "pdcaTitle", "lbl-pdca-sub": "pdcaSub", "lbl-pdca-empty-msg": "pdcaEmpty",
+        "lbl-radar-title": "radarTitle", "lbl-radar-empty-msg": "radarEmpty",
+        "lbl-legend-self": "legendSelf", "lbl-legend-gate": "legendGate",
+        "lbl-tab-assess": "tabAssess", "lbl-tab-heatmap": "tabHeatmap", "lbl-tab-report": "tabReport",
+        "lbl-reg-privacy-title": "regPrivTitle", "lbl-reg-privacy-desc": "regPrivDesc",
+        "lbl-reg-consent": "regConsentLbl", "reg-consent-err": "regConsentErr",
+        "lbl-modal-reg-title": "modalRegTitle", "lbl-modal-reg-sub": "modalRegSub",
+        "lbl-reg-name": "regName", "lbl-reg-title": "regTitle", "lbl-reg-org": "regOrg",
+        "lbl-reg-industry": "regIndustry", "lbl-reg-email": "regEmail", "btn-cancel-reg": "cancel", "btn-save-reg": "save",
+        "lbl-modal-exp-title": "modalExpTitle", "lbl-modal-exp-sub": "modalExpSub",
+        "lbl-dl-json": "dlJson", "lbl-dl-csv": "dlCsv", "lbl-print-pdf": "printPdf"
+      };
+      Object.entries(map).forEach(([id, k]) => { const el = document.getElementById(id); if (el) el.textContent = t(k); });
+    }
+
+    function openModelTooltip(modelKey) {
+      const info = MODEL_GUIDE[modelKey];
+      if (!info) return;
+      document.getElementById("tt-badge").textContent = modelKey;
+      document.getElementById("tt-title").textContent = state.lang === "zh" ? `${modelKey} 核心管理模型導讀` : `${modelKey} Core Framework`;
+      document.getElementById("tt-explain").textContent = state.lang === "zh" ? info.zh : info.en;
+      document.getElementById("tt-bookref").textContent = state.lang === "zh" ? info.bookZh : info.bookEn;
+      document.getElementById("modal-tooltip").classList.remove("hidden");
+    }
+
+    function renderAll() {
+      renderStaticLabels();
+      document.getElementById("demo-banner").classList.toggle("hidden", !state.isDemo);
+      const isLanding = state.view === "landing";
+      document.getElementById("view-landing").classList.toggle("hidden", !isLanding);
+      document.getElementById("workspace-shell").classList.toggle("hidden", isLanding);
+      if (isLanding) return;
+
+      document.getElementById("view-assess").classList.toggle("hidden", state.view !== "assess");
+      document.getElementById("view-heatmap").classList.toggle("hidden", state.view !== "heatmap");
+      document.getElementById("view-report").classList.toggle("hidden", state.view !== "report");
+      document.getElementById("stepper-indicator").classList.toggle("hidden", state.view !== "assess");
+
+      document.getElementById("tab-assess").className = "tab-btn" + (state.view === "assess" ? " active" : "");
+      document.getElementById("tab-heatmap").className = "tab-btn" + (state.view === "heatmap" ? " active" : "");
+      document.getElementById("tab-report").className = "tab-btn" + (state.view === "report" ? " active" : "");
+
+      const stats = getOverallStats();
+      document.getElementById("val-total-score").textContent = stats.overall;
+      document.getElementById("lbl-progress-count").textContent = t("progressTpl")(stats.doneItems, stats.totalItems, stats.naItems);
+      document.getElementById("overall-progress-bar").style.width = `${Math.round((stats.doneItems / stats.totalItems) * 100)}%`;
+
+      const orgTxt = state.profile.org ? `${state.profile.org}${state.profile.name ? " · " + state.profile.name : ""}` : t("orgEmpty");
+      document.getElementById("lbl-org-display").textContent = t("orgPrefix") + orgTxt;
+
+      const band = getOverallBand(stats.overall, stats.ratedItems);
+      const badgeEl = document.getElementById("lbl-overall-badge");
+      badgeEl.className = `badge ${band.cls}`;
+      badgeEl.innerHTML = `<span class="dot"></span><span>${band.label}</span>`;
+
+      const chIdx = CHAPTERS.findIndex(c => c.id === state.activeChapterId);
+      document.getElementById("lbl-step-counter").textContent = t("stepCounterTpl")(chIdx + 1, CHAPTERS.length);
+      document.getElementById("chapter-step-bar").style.width = `${Math.round(((chIdx + 1) / CHAPTERS.length) * 100)}%`;
+
+      renderNativeCharts(stats);
+      renderChapterRibbon(stats);
+      renderChapterDetail();
+      renderHeatmap(stats);
+      renderReport(stats);
+    }
+
+    function renderChapterRibbon(stats) {
+      const ribbon = document.getElementById("chapter-ribbon");
+      ribbon.innerHTML = stats.chStats.map(({ ch, score, rated, allNa }) => {
+        const active = ch.id === state.activeChapterId;
+        const gate = getGateBadge(score, rated, allNa);
+        const dotColor = gate.cls === "b-pass" ? "#059669" : (gate.cls === "b-cond" ? "#D97706" : (gate.cls === "b-fail" ? "#E11D48" : "#94A3B8"));
+        return `
+          <button type="button" data-ch="${ch.id}" class="ch-pill ${active ? "active" : ""}">
+            <div class="ch-pill-id">${ch.id}</div>
+            <div class="ch-pill-score">
+              <span class="dot" style="background:${dotColor};"></span>
+              <span>${allNa ? "N/A" : score}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      ribbon.querySelectorAll(".ch-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeChapterId = btn.dataset.ch;
+          saveState();
+          renderAll();
+          showToast(t("toastAutoSaved"));
+        });
+      });
+    }
+
+    function renderChapterDetail() {
+      const chIdx = CHAPTERS.findIndex(c => c.id === state.activeChapterId);
+      const ch = CHAPTERS[chIdx] || CHAPTERS[0];
+      const st = getChapterStats(ch);
+      const gate = getGateBadge(st.score, st.rated, st.allNa);
+      const container = document.getElementById("chapter-detail");
+
+      const tableTitle = state.lang === "zh" ? ch.tableZh : ch.tableEn;
+      const chTitle = state.lang === "zh" ? ch.titleZh : ch.titleEn;
+      const gateDesc = state.lang === "zh" ? ch.gateDescZh : ch.gateDescEn;
+
+      const itemsHtml = ch.items.map(it => {
+        const cur = state.scores[it.id];
+        const isNa = cur === "NA";
+        const weighted = (!isNa && cur >= 1) ? Math.round(it.weight * (cur / 5) * 10) / 10 : 0;
+        const name = state.lang === "zh" ? it.nameZh : it.nameEn;
+        const dim = state.lang === "zh" ? it.dimZh : it.dimEn;
+        const role = state.lang === "zh" ? it.roleZh : it.roleEn;
+        const s1 = state.lang === "zh" ? it.s1Zh : it.s1En;
+        const s3 = state.lang === "zh" ? it.s3Zh : it.s3En;
+        const s5 = state.lang === "zh" ? it.s5Zh : it.s5En;
+
+        const segBtns = [1, 2, 3, 4, 5].map(n =>
+          `<button type="button" data-item="${it.id}" data-val="${n}" class="seg-btn ${cur === n ? "selected" : ""}">${n}</button>`
+        ).join("");
+
+        return `
+          <div class="item-box">
+            <div class="item-top">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                  <strong style="font-size:15px;color:var(--forest-900);">${it.id} ${name}</strong>
+                  <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:#fff;border:1px solid var(--border-warm);color:#475569;">${it.clause}</span>
+                  <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(15,118,110,0.1);color:var(--teal-700);">${t("weightLbl")} ${it.weight}%</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${dim} · ${t("reviewerLbl")}：<strong style="color:#334155;">${role}</strong></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <div class="seg-group">${segBtns}</div>
+                <button type="button" data-item="${it.id}" data-val="NA" class="na-btn ${isNa ? "selected" : ""}">N/A</button>
+                <div style="text-align:right;min-width:58px;">
+                  <div style="font-size:10px;color:#94A3B8;text-transform:uppercase;">${t("itemScoreLbl")}</div>
+                  <div class="font-serif-exec tabular-nums" style="font-size:17px;font-weight:700;color:var(--forest-900);">${isNa ? "N/A" : `${weighted}<span style="font-size:12px;font-family:sans-serif;color:#94A3B8;font-weight:400;">/${it.weight}</span>`}</div>
+                </div>
+              </div>
+            </div>
+            ${isNa ? `<div style="font-size:11px;color:#475569;background:#F1F5F9;padding:8px 12px;border-radius:6px;">${t("naNote")}</div>` : `
+            <div class="anchors-grid">
+              <div class="anchor-card ${cur === 1 ? "sel-1" : ""}"><div style="font-weight:700;color:#9F1239;margin-bottom:4px;">${t("s1Tag")}</div><p style="color:#475569;line-height:1.5;">${s1}</p></div>
+              <div class="anchor-card ${cur === 3 ? "sel-3" : ""}"><div style="font-weight:700;color:#92400E;margin-bottom:4px;">${t("s3Tag")}</div><p style="color:#475569;line-height:1.5;">${s3}</p></div>
+              <div class="anchor-card ${cur === 5 ? "sel-5" : ""}"><div style="font-weight:700;color:#065F46;margin-bottom:4px;">${t("s5Tag")}</div><p style="color:#475569;line-height:1.5;">${s5}</p></div>
+            </div>`}
+          </div>
+        `;
+      }).join("");
+
+      const showCondNote = !st.allNa && st.rated > 0 && st.score >= 70 && st.score < 80;
+      const condNoteVal = state.condNotes[ch.id] || "";
+      const prevCh = chIdx > 0 ? CHAPTERS[chIdx - 1].id : null;
+      const nextCh = chIdx < CHAPTERS.length - 1 ? CHAPTERS[chIdx + 1].id : null;
+
+      container.innerHTML = `
+        <div class="detail-header">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;background:var(--forest-900);color:var(--gold-400);">${ch.id} · ${ch.phase}</span>
+              <button id="btn-model-tip" type="button" style="display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:4px;font-size:11px;font-weight:700;background:rgba(180,131,62,0.15);color:#8A6128;border:1px solid rgba(180,131,62,0.4);">
+                <span>${ch.model}</span>${ICONS.help}
+              </button>
+              <span style="font-size:12px;color:var(--text-muted);">${chTitle}</span>
+            </div>
+            <h2 class="font-serif-exec" style="font-size:20px;font-weight:700;color:var(--forest-900);margin-top:8px;">${tableTitle}</h2>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">${gateDesc}${st.naCount ? ` · N/A: ${st.naCount}` : ""}</p>
+          </div>
+          <div style="text-align:right;">
+            <div class="font-serif-exec tabular-nums" style="font-size:28px;font-weight:700;color:var(--forest-900);">${st.allNa ? "N/A" : `${st.score} <span style="font-size:13px;font-family:sans-serif;color:#94A3B8;font-weight:400;">/ 100</span>`}</div>
+            <span class="badge ${gate.cls}" style="margin-top:4px;"><span class="dot"></span><span>${gate.label}</span></span>
+          </div>
+        </div>
+
+        <div style="font-size:12px;color:var(--forest-900);background:rgba(180,131,62,0.1);padding:10px 14px;border-radius:8px;border:1px solid rgba(180,131,62,0.3);display:flex;align-items:center;gap:8px;">
+          <span style="color:var(--gold-500);">${ICONS.info}</span><span>${t("scaleHint")}</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">${itemsHtml}</div>
+
+        ${showCondNote ? `
+          <div style="padding:14px;border-radius:10px;background:var(--amber-bg);border:1px solid var(--amber-border);display:flex;flex-direction:column;gap:6px;">
+            <label for="cond-note-input" style="font-size:12px;font-weight:700;color:#78350F;">${t("condInputLabel")}</label>
+            <textarea id="cond-note-input" rows="2" placeholder="${t("condInputPlaceholder")}" class="input-field">${condNoteVal}</textarea>
+          </div>
+        ` : ""}
+
+        <div style="font-size:12px;color:#475569;background:var(--ivory-50);padding:10px 14px;border-radius:8px;border:1px solid var(--border-warm);">${t("formulaNote")}</div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-warm);padding-top:14px;" class="no-print">
+          <button id="btn-prev-ch" type="button" ${!prevCh ? "disabled" : ""} class="btn-secondary" style="padding:9px 16px;font-size:12px;${!prevCh ? "opacity:0.45;cursor:not-allowed;" : ""}">${t("prevCh")}</button>
+          <button id="btn-next-ch" type="button" class="btn-primary" style="padding:9px 18px;font-size:12px;"><span>${nextCh ? t("nextCh") : t("finishCh")}</span>${ICONS.arrowRight}</button>
+        </div>
+      `;
+
+      document.getElementById("btn-model-tip").addEventListener("click", () => openModelTooltip(ch.model));
+      container.querySelectorAll(".seg-btn, .na-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.scores[btn.dataset.item] = btn.dataset.val === "NA" ? "NA" : Number(btn.dataset.val);
+          saveState();
+          renderAll();
+        });
+      });
+
+      const condEl = document.getElementById("cond-note-input");
+      if (condEl) condEl.addEventListener("input", () => { state.condNotes[ch.id] = condEl.value; saveState(); });
+
+      const prevBtn = document.getElementById("btn-prev-ch");
+      if (prevBtn && prevCh) {
+        prevBtn.addEventListener("click", () => {
+          state.activeChapterId = prevCh; saveState(); renderAll(); showToast(t("toastAutoSaved")); window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+      document.getElementById("btn-next-ch").addEventListener("click", () => {
+        saveState();
+        if (nextCh) state.activeChapterId = nextCh;
+        else state.view = "report";
+        showToast(t("toastAutoSaved"));
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function renderHeatmap(stats) {
+      const grid = document.getElementById("heatmap-grid");
+      grid.innerHTML = stats.chStats.map(({ ch, score, rated, allNa, total }) => {
+        const gate = getGateBadge(score, rated, allNa);
+        const title = state.lang === "zh" ? ch.titleZh : ch.titleEn;
+        let cls = "";
+        if (rated > 0 && !allNa) cls = score >= 80 ? "hm-pass" : (score >= 70 ? "hm-cond" : "hm-fail");
+        return `
+          <div class="hm-card ${cls}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:700;color:var(--teal-700);">${ch.id} · ${ch.phase}</span>
+              <button type="button" data-model="${ch.model}" class="hm-model-btn" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:#fff;border:1px solid var(--border-warm);color:#8A6128;">
+                <span>${ch.model}</span>${ICONS.help}
+              </button>
+            </div>
+            <button type="button" data-jump="${ch.id}" class="hm-jump" style="text-align:left;font-size:14px;font-weight:700;color:var(--forest-900);line-height:1.4;">${title}</button>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(0,0,0,0.06);padding-top:10px;">
+              <div>
+                <div class="font-serif-exec tabular-nums" style="font-size:22px;font-weight:700;color:var(--forest-900);">${allNa ? "N/A" : score}</div>
+                <div style="font-size:10px;color:var(--text-muted);">${rated}/${total}</div>
+              </div>
+              <span class="badge ${gate.cls}"><span class="dot"></span><span>${gate.label}</span></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".hm-jump").forEach(b => b.addEventListener("click", () => { state.activeChapterId = b.dataset.jump; state.view = "assess"; renderAll(); }));
+      grid.querySelectorAll(".hm-model-btn").forEach(b => b.addEventListener("click", () => openModelTooltip(b.dataset.model)));
+    }
+
+    function getChapterAdvice(ch, score, rated, allNa) {
+      if (allNa) return state.lang === "zh" ? "本章全數標記為不適用 (N/A)。" : "Marked fully N/A.";
+      if (rated === 0) return state.lang === "zh" ? "尚未完成本構面自評，建議召集對應覆核主管進行給分。" : "Not yet rated. Convene assigned reviewers.";
+      if (score >= 80) return state.lang === "zh" ? ch.adviceHighZh : `${ch.model} governance meets Pass gate (${score}/100).`;
+      if (score >= 70) return state.lang === "zh" ? ch.adviceMidZh : `${ch.model} conditional pass (${score}/100). Remediate sub-items <= 3.`;
+      return state.lang === "zh" ? ch.adviceLowZh : `Blocked (${score}/100). Critical ${ch.model} gap—prioritize remediation.`;
+    }
+
+    function buildInstructorPayload(stats) {
+      const isAnon = state.submitMode === "anon";
+      return {
+        submittedAt: new Date().toISOString(),
+        submissionMode: state.submitMode,
+        consentAgreed: Boolean(state.profile.consentAgreed),
+        consentTimestamp: state.profile.consentTimestamp || new Date().toISOString(),
+        isDemoData: state.isDemo,
+        organization: isAnon ? { industry: state.profile.industry || "Unspecified (Anonymous)" } : state.profile,
+        painPointsNote: state.painNote,
+        summary: { overall: stats.overall, plan: stats.plan, do: stats.do, check: stats.check, act: stats.act },
+        chapters: stats.chStats.map(s => ({ id: s.ch.id, model: s.ch.model, score: s.score, naCount: s.naCount, conditionalNote: state.condNotes[s.ch.id] || "" }))
+      };
+    }
+
+    function renderReport(stats) {
+      const container = document.getElementById("report-content");
+      const ratedChapters = stats.chStats.filter(s => s.rated > 0 && !s.allNa);
+      const weakChapters = ratedChapters.filter(s => s.score < 80).sort((a, b) => a.score - b.score).slice(0, 4);
+
+      const weakHtml = weakChapters.length ? weakChapters.map(({ ch, score, rated, allNa }) => {
+        const title = state.lang === "zh" ? ch.titleZh : ch.titleEn;
+        const gate = getGateBadge(score, rated, allNa);
+        const lowItems = ch.items.filter(it => { const v = state.scores[it.id]; return v !== "NA" && v >= 1 && v <= 3; });
+        const tips = lowItems.map(it => `<li style="font-size:12px;color:#475569;">• <strong>${it.id} ${state.lang === "zh" ? it.nameZh : it.nameEn}</strong>: ${state.lang === "zh" ? it.tipZh : it.tipEn}</li>`).join("");
+        return `
+          <div style="padding:14px;border-radius:10px;border:1px solid var(--rose-border);background:rgba(255,228,230,0.35);display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong style="font-size:13px;color:var(--forest-900);">${title} (${ch.model})</strong>
+              <span class="badge ${gate.cls}"><span class="dot"></span><span>${score} / 100 · ${gate.label}</span></span>
+            </div>
+            <p style="font-size:12px;color:#334155;line-height:1.5;">${getChapterAdvice(ch, score, rated, allNa)}</p>
+            ${tips ? `<ul style="list-style:none;border-top:1px solid var(--rose-border);padding-top:6px;display:flex;flex-direction:column;gap:3px;">${tips}</ul>` : ""}
+          </div>
+        `;
+      }).join("") : `<div style="padding:14px;border-radius:10px;background:var(--emerald-bg);border:1px solid var(--emerald-border);font-size:12px;font-weight:600;color:var(--emerald-text);">${t("repNoWeak")}</div>`;
+
+      const rowsHtml = stats.chStats.map(({ ch, score, rated, allNa }) => {
+        const gate = getGateBadge(score, rated, allNa);
+        const title = state.lang === "zh" ? ch.titleZh : ch.titleEn;
+        const condNote = state.condNotes[ch.id] ? `<div style="margin-top:4px;font-size:11px;color:#92400E;background:var(--amber-bg);padding:4px 8px;border-radius:4px;border:1px solid var(--amber-border);">${state.condNotes[ch.id]}</div>` : "";
+        return `
+          <tr>
+            <td style="font-weight:600;color:var(--forest-900);">${title} <span style="color:var(--teal-700);font-weight:700;">(${ch.model})</span></td>
+            <td class="font-serif-exec tabular-nums" style="font-size:14px;font-weight:700;color:var(--forest-900);">${allNa ? "N/A" : score}</td>
+            <td><span class="badge ${gate.cls}"><span class="dot"></span><span>${gate.label}</span></span></td>
+            <td style="color:#475569;line-height:1.55;">${getChapterAdvice(ch, score, rated, allNa)}${condNote}</td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="card" style="padding:24px;display:flex;flex-direction:column;gap:14px;">
+          <h2 class="font-serif-exec" style="font-size:18px;font-weight:700;color:var(--forest-900);">${t("repSummaryTitle")}</h2>
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">${t("repWeakTitle")}</div>
+            <div class="weak-grid">${weakHtml}</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:24px;overflow-x:auto;">
+          <h3 class="font-serif-exec" style="font-size:16px;font-weight:700;color:var(--forest-900);margin-bottom:12px;">${t("repAllChTitle")}</h3>
+          <table class="report-table">
+            <thead><tr><th>${t("repTableCh")}</th><th>${t("repTableScore")}</th><th>${t("repTableStatus")}</th><th>${t("repTableAdvice")}</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+
+        <div class="card no-print" style="padding:24px;border:2px solid rgba(180,131,62,0.45);display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;gap:8px;color:var(--gold-500);">${ICONS.send}<h3 class="font-serif-exec" style="font-size:18px;font-weight:700;color:var(--forest-900);">${t("subTitle")}</h3></div>
+          <div style="padding:12px;border-radius:8px;background:var(--ivory-50);border:1px solid var(--border-warm);font-size:12px;color:#475569;line-height:1.55;">${t("subPurpose")}</div>
+          <div class="form-grid-2">
+            <label style="display:flex;align-items:flex-start;gap:8px;padding:12px;border-radius:8px;border:1px solid ${state.submitMode === "named" ? "var(--forest-900)" : "var(--border-warm)"};background:${state.submitMode === "named" ? "rgba(15,41,34,0.04)" : "#fff"};cursor:pointer;">
+              <input type="radio" name="sub-mode" value="named" ${state.submitMode === "named" ? "checked" : ""} style="margin-top:2px;accent-color:var(--forest-900);" />
+              <span style="font-size:12px;font-weight:600;color:var(--forest-900);">${t("subNamed")}</span>
+            </label>
+            <label style="display:flex;align-items:flex-start;gap:8px;padding:12px;border-radius:8px;border:1px solid ${state.submitMode === "anon" ? "var(--forest-900)" : "var(--border-warm)"};background:${state.submitMode === "anon" ? "rgba(15,41,34,0.04)" : "#fff"};cursor:pointer;">
+              <input type="radio" name="sub-mode" value="anon" ${state.submitMode === "anon" ? "checked" : ""} style="margin-top:2px;accent-color:var(--forest-900);" />
+              <span style="font-size:12px;font-weight:600;color:var(--forest-900);">${t("subAnon")}</span>
+            </label>
+          </div>
+          <div>
+            <label for="pain-note-input" style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">${t("subPainLabel")}</label>
+            <textarea id="pain-note-input" rows="2" placeholder="${t("subPainPh")}" class="input-field">${state.painNote}</textarea>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+              <input id="sub-consent" type="checkbox" ${state.profile.consentAgreed ? "checked" : ""} style="margin-top:2px;width:15px;height:15px;accent-color:var(--forest-900);" />
+              <span style="font-size:12px;font-weight:600;color:var(--forest-900);">${t("subConsentLbl")}</span>
+            </label>
+            <p id="sub-consent-err" class="hidden" style="font-size:12px;font-weight:600;color:var(--rose-text);">${t("subConsentErr")}</p>
+          </div>
+          <div>
+            <button id="btn-gen-submit" type="button" class="btn-primary" style="padding:10px 18px;font-size:12px;"><span>${t("subBtn")}</span></button>
+          </div>
+          ${state.submittedReady ? `
+            <div style="padding:14px;border-radius:10px;background:var(--emerald-bg);border:1px solid var(--emerald-border);display:flex;flex-direction:column;gap:10px;">
+              <p style="font-size:12px;font-weight:600;color:var(--emerald-text);">${t("subDoneMsg")}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button id="btn-sub-dl" type="button" style="padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;background:#065F46;color:#fff;">${t("subDlBtn")}</button>
+                <button id="btn-sub-copy" type="button" style="padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;background:#fff;color:#065F46;border:1px solid var(--emerald-border);">${t("subCopyBtn")}</button>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+
+      container.querySelectorAll('input[name="sub-mode"]').forEach(r => r.addEventListener("change", () => { state.submitMode = r.value; renderReport(stats); }));
+      const painEl = document.getElementById("pain-note-input");
+      if (painEl) painEl.addEventListener("input", () => { state.painNote = painEl.value; });
+
+      document.getElementById("btn-gen-submit").addEventListener("click", () => {
+        const subConsent = document.getElementById("sub-consent");
+        if (!subConsent || !subConsent.checked) { document.getElementById("sub-consent-err").classList.remove("hidden"); return; }
+        state.profile.consentAgreed = true;
+        if (!state.profile.consentTimestamp) state.profile.consentTimestamp = new Date().toISOString();
+        saveState();
+        state.submittedReady = true;
+        renderReport(stats);
+      });
+
+      const subDl = document.getElementById("btn-sub-dl");
+      if (subDl) subDl.addEventListener("click", () => downloadFile("AI_Gov_Instructor_Feedback_v5.json", JSON.stringify(buildInstructorPayload(stats), null, 2), "application/json"));
+      const subCopy = document.getElementById("btn-sub-copy");
+      if (subCopy) subCopy.addEventListener("click", () => {
+        const p = buildInstructorPayload(stats);
+        const txt = `[AI治理自評回饋] 模式:${p.submissionMode} | 已同意收集:${p.consentAgreed} | 總分:${p.summary.overall} (Plan:${p.summary.plan}, Do:${p.summary.do}, Check:${p.summary.check}, Act:${p.summary.act}) | 痛點:${p.painPointsNote || "無"}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast(t("toastCopied"))).catch(() => fallbackCopy(txt));
+        else fallbackCopy(txt);
+      });
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(t("toastCopied")); } catch (e) {}
+      ta.remove();
+    }
+
+    function applyPreset(val) {
+      CHAPTERS.forEach(ch => ch.items.forEach((it, idx) => {
+        if (val === "init") state.scores[it.id] = (idx % 2 === 0) ? 1 : 2;
+        else if (val === "mid") state.scores[it.id] = (idx % 2 === 0) ? 3 : 4;
+        else state.scores[it.id] = (idx % 3 === 0) ? 4 : 5;
+      }));
+      state.isDemo = true;
+      if (state.view === "landing") state.view = "assess";
+      saveState(); renderAll(); showToast(t("toastDemoLoaded"));
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast(t("toastDownloaded"));
+    }
+
+    function initEvents() {
+      document.getElementById("btn-lang").addEventListener("click", () => { state.lang = state.lang === "zh" ? "en" : "zh"; saveState(); renderAll(); });
+      document.getElementById("btn-home-logo").addEventListener("click", () => { state.view = "landing"; renderAll(); });
+      document.getElementById("btn-back-landing").addEventListener("click", () => { state.view = "landing"; renderAll(); });
+      document.getElementById("btn-start-assess").addEventListener("click", () => { state.view = "assess"; renderAll(); });
+      document.getElementById("tab-assess").addEventListener("click", () => { state.view = "assess"; renderAll(); });
+      document.getElementById("tab-heatmap").addEventListener("click", () => { state.view = "heatmap"; renderAll(); });
+      document.getElementById("tab-report").addEventListener("click", () => { state.view = "report"; renderAll(); });
+
+      const modalDemo = document.getElementById("modal-demo");
+      document.getElementById("btn-demo-trigger").addEventListener("click", () => {
+        const hasScores = Object.keys(state.scores).length > 0 && !state.isDemo;
+        document.getElementById("demo-overwrite-warn").classList.toggle("hidden", !hasScores);
+        modalDemo.classList.remove("hidden");
+      });
+      document.getElementById("btn-close-demo").addEventListener("click", () => modalDemo.classList.add("hidden"));
+      document.getElementById("btn-confirm-init").addEventListener("click", () => { modalDemo.classList.add("hidden"); applyPreset("init"); });
+      document.getElementById("btn-confirm-mid").addEventListener("click", () => { modalDemo.classList.add("hidden"); applyPreset("mid"); });
+      document.getElementById("btn-confirm-mature").addEventListener("click", () => { modalDemo.classList.add("hidden"); applyPreset("mature"); });
+
+      document.getElementById("btn-clear-demo").addEventListener("click", () => {
+        state.scores = {}; state.condNotes = {}; state.isDemo = false; saveState(); renderAll(); showToast(t("toastCleared"));
+      });
+
+      document.getElementById("btn-close-tt").addEventListener("click", () => document.getElementById("modal-tooltip").classList.add("hidden"));
+
+      const modalReg = document.getElementById("modal-register");
+      const openReg = () => {
+        document.getElementById("reg-name").value = state.profile.name;
+        document.getElementById("reg-title").value = state.profile.title;
+        document.getElementById("reg-org").value = state.profile.org;
+        document.getElementById("reg-industry").value = state.profile.industry;
+        document.getElementById("reg-email").value = state.profile.email;
+        document.getElementById("reg-consent").checked = Boolean(state.profile.consentAgreed);
+        document.getElementById("reg-consent-err").classList.add("hidden");
+        modalReg.classList.remove("hidden");
+      };
+      document.getElementById("btn-register").addEventListener("click", openReg);
+      document.getElementById("btn-land-reg").addEventListener("click", openReg);
+      document.getElementById("btn-close-reg").addEventListener("click", () => modalReg.classList.add("hidden"));
+      document.getElementById("btn-cancel-reg").addEventListener("click", () => modalReg.classList.add("hidden"));
+      document.getElementById("form-register").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!document.getElementById("reg-consent").checked) { document.getElementById("reg-consent-err").classList.remove("hidden"); return; }
+        document.getElementById("reg-consent-err").classList.add("hidden");
+        state.profile = {
+          name: document.getElementById("reg-name").value.trim(),
+          title: document.getElementById("reg-title").value.trim(),
+          org: document.getElementById("reg-org").value.trim(),
+          industry: document.getElementById("reg-industry").value.trim(),
+          email: document.getElementById("reg-email").value.trim(),
+          consentAgreed: true,
+          consentTimestamp: new Date().toISOString()
+        };
+        saveState(); modalReg.classList.add("hidden");
+        if (state.view === "landing") state.view = "assess";
+        renderAll(); showToast(t("toastSaved"));
+      });
+
+      const modalExp = document.getElementById("modal-export");
+      document.getElementById("btn-export").addEventListener("click", () => modalExp.classList.remove("hidden"));
+      document.getElementById("btn-close-exp").addEventListener("click", () => modalExp.classList.add("hidden"));
+
+      document.getElementById("btn-dl-json").addEventListener("click", () => {
+        const stats = getOverallStats();
+        const payload = {
+          exportedAt: new Date().toISOString(), isDemoData: state.isDemo, profile: state.profile,
+          summary: { overall: stats.overall, plan: stats.plan, do: stats.do, check: stats.check, act: stats.act },
+          chapters: stats.chStats.map(s => ({
+            id: s.ch.id, phase: s.ch.phase, model: s.ch.model, score: s.score, naCount: s.naCount,
+            conditionalNote: state.condNotes[s.ch.id] || "", advice: getChapterAdvice(s.ch, s.score, s.rated, s.allNa),
+            items: s.ch.items.map(it => ({ id: it.id, weight: it.weight, rating: state.scores[it.id] || null }))
+          }))
+        };
+        downloadFile("AI_Gov_Maturity_Executive_v5.json", JSON.stringify(payload, null, 2), "application/json");
+      });
+
+      document.getElementById("btn-dl-csv").addEventListener("click", () => {
+        const rows = [["Organization", "Assessor", "Title", "Email", "ConsentAgreed", "Chapter", "Phase", "Model", "ItemID", "ItemName", "Weight%", "Rating(1-5 or NA)"]];
+        CHAPTERS.forEach(ch => ch.items.forEach(it => {
+          rows.push([state.profile.org, state.profile.name, state.profile.title, state.profile.email, state.profile.consentAgreed ? "TRUE" : "FALSE", ch.id, ch.phase, ch.model, it.id, it.nameZh, it.weight, state.scores[it.id] || ""]);
+        }));
+        const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+        downloadFile("AI_Gov_Maturity_Executive_v5.csv", csv, "text/csv;charset=utf-8");
+      });
+
+      document.getElementById("btn-print-pdf").addEventListener("click", () => {
+        modalExp.classList.add("hidden"); state.view = "report"; renderAll(); setTimeout(() => window.print(), 200);
+      });
+    }
+
+    injectStaticIcons();
+    loadState();
+    initEvents();
+    renderAll();
+  </script>
+</body>
+</html>
