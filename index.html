@@ -255,7 +255,7 @@
     // =====================================================================
 
     // 1. Google Apps Script 接收端點（請替換為 Step 1 測通的 /exec 網址）
-    const GAS_WEBHOOK_URL = "YOUR_GAS_WEBAPP_URL";
+    const GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyxVN8gztzhHZR7HT09vSi9RIAqfOecMSxEY7o07x5b80LOCpbPAVPYzWmnM78IpA-z/exec";
 
     // 2. 進階付費網頁接口
     const UPGRADE_URL = "#upgrade-coming-soon";
@@ -322,7 +322,7 @@
       const btn = document.getElementById("returning-btn");
       const fb = document.getElementById("returning-feedback");
 
-      if (!GAS_WEBHOOK_URL || GAS_WEBHOOK_URL === "YOUR_GAS_WEBAPP_URL") {
+      if (!GAS_WEBHOOK_URL || GAS_WEBHOOK_URL === "https://script.google.com/macros/s/AKfycbyxVN8gztzhHZR7HT09vSi9RIAqfOecMSxEY7o07x5b80LOCpbPAVPYzWmnM78IpA-z/exec") {
         fb.textContent = "尚未設定後端資料庫網址，請先完成 GAS_WEBHOOK_URL 設定。";
         fb.className = "mt-2 text-xs font-medium text-rose-600";
         fb.classList.remove("hidden");
@@ -411,7 +411,7 @@
       const errEl = document.getElementById("lead-error");
       errEl.classList.add("hidden");
 
-      if (!GAS_WEBHOOK_URL || GAS_WEBHOOK_URL === "YOUR_GAS_WEBAPP_URL") {
+      if (!GAS_WEBHOOK_URL || GAS_WEBHOOK_URL === "https://script.google.com/macros/s/AKfycbyxVN8gztzhHZR7HT09vSi9RIAqfOecMSxEY7o07x5b80LOCpbPAVPYzWmnM78IpA-z/exec") {
         errEl.textContent = "尚未設定 GAS_WEBHOOK_URL，無法寫入後端。";
         errEl.classList.remove("hidden");
         return;
