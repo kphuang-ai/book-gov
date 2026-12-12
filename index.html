@@ -9,7 +9,6 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
 
-  <!-- 頂部品牌列 -->
   <header class="bg-slate-900 text-white shadow-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div>
@@ -25,31 +24,50 @@
   <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
 
     <!-- ========================================== -->
-    <!-- 第一關：書本內容動態抽題驗證（預設顯示）       -->
+    <!-- 第一關：讀者驗證（含已登記 Email 快速登入）   -->
     <!-- ========================================== -->
-    <section id="gate-quiz" class="max-w-xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-        </div>
-        <div>
-          <h2 class="text-lg font-bold text-slate-900">步驟 1 / 2：讀者身分驗證</h2>
-          <p class="text-xs text-slate-500">請回答書中管理模型相關問題，驗證購書身分</p>
-        </div>
+    <section id="gate-quiz" class="max-w-xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-6">
+      
+      <!-- 已登記讀者快速登入區 -->
+      <div class="bg-sky-50 border border-sky-200 rounded-xl p-4">
+        <p class="text-sm font-bold text-slate-800 mb-1">已經登記過本書讀者資料？</p>
+        <p class="text-xs text-slate-600 mb-3">輸入您先前登記的 Email 即可免答題直接進入資源中心</p>
+        <form onsubmit="returningReaderLogin(event)" class="flex flex-col sm:flex-row gap-2">
+          <input type="email" id="returning-email" required placeholder="請輸入已登記的 Email"
+                 class="flex-grow px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <button type="submit" id="returning-btn"
+                  class="px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold shrink-0 cursor-pointer">
+            快速進入
+          </button>
+        </form>
+        <p id="returning-feedback" class="mt-2 text-xs font-medium hidden"></p>
       </div>
 
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-5">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">隨機抽題驗證</span>
-          <button type="button" onclick="nextQuestion()" class="text-xs text-slate-500 hover:text-sky-700 underline cursor-pointer">
-            換一題
-          </button>
+      <!-- 首次讀者：書本內容抽題驗證 -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">首次使用：讀者身分驗證</h2>
+            <p class="text-xs text-slate-500">請回答書中管理模型相關問題，驗證購書身分</p>
+          </div>
         </div>
-        <p id="quiz-question" class="text-base font-semibold text-slate-800 mb-4 leading-relaxed"></p>
-        <div id="quiz-options" class="space-y-2.5"></div>
-        <p id="quiz-feedback" class="mt-4 text-sm font-medium hidden"></p>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">隨機抽題驗證</span>
+            <button type="button" onclick="nextQuestion()" class="text-xs text-slate-500 hover:text-sky-700 underline cursor-pointer">
+              換一題
+            </button>
+          </div>
+          <p id="quiz-question" class="text-base font-semibold text-slate-800 mb-4 leading-relaxed"></p>
+          <div id="quiz-options" class="space-y-2.5"></div>
+          <p id="quiz-feedback" class="mt-4 text-sm font-medium hidden"></p>
+        </div>
       </div>
 
       <div class="text-center text-xs text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
@@ -64,7 +82,7 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- 第二關：讀者基本資訊登記（答對後顯示）         -->
+    <!-- 第二關：首次讀者基本資訊登記                  -->
     <!-- ========================================== -->
     <section id="gate-lead" class="hidden max-w-xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8">
       <div class="flex items-center gap-3 mb-5">
@@ -74,8 +92,8 @@
           </svg>
         </div>
         <div>
-          <h2 class="text-lg font-bold text-slate-900">步驟 2 / 2：登記領取讀者資源</h2>
-          <p class="text-xs text-slate-500">驗證成功！請留下基本資訊，立即解鎖互動工具與全套導讀影音</p>
+          <h2 class="text-lg font-bold text-slate-900">登記領取讀者資源</h2>
+          <p class="text-xs text-slate-500">驗證成功！請留下基本資訊，未來即可憑 Email 免答題直接登入</p>
         </div>
       </div>
 
@@ -83,27 +101,29 @@
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1">姓名 <span class="text-rose-500">*</span></label>
           <input type="text" id="lead-name" required placeholder="請輸入您的姓名"
-                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
         </div>
 
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1">電子信箱 (Email) <span class="text-rose-500">*</span></label>
           <input type="email" id="lead-email" required placeholder="name@company.com"
-                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1">公司／服務單位</label>
             <input type="text" id="lead-company" placeholder="選填（個人讀者可略過）"
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
           </div>
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1">職稱／部門</label>
             <input type="text" id="lead-title" placeholder="例如：品保主管、資訊長"
-                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
           </div>
         </div>
+
+        <p id="lead-error" class="text-xs text-rose-600 font-medium hidden"></p>
 
         <p class="text-xs text-slate-400 leading-relaxed">
           您提供的資訊僅用於本書讀者權益通知、後續勘誤更新與 AI 治理相關實務交流，絕不對外販售或洩漏。
@@ -117,24 +137,21 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- 第三階段：Landing Page（填完資料後展開）       -->
+    <!-- 第三階段：Landing Page（驗證與登記後展開）     -->
     <!-- ========================================== -->
     <section id="portal-section" class="hidden space-y-8">
       
       <div class="bg-gradient-to-r from-sky-700 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <span class="inline-block text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-0.5 rounded-full mb-2">
-            ✓ 已完成讀者驗證與登記
+            ✓ 讀者身分已認證
           </span>
           <h2 class="text-xl sm:text-2xl font-bold">歡迎進入讀者專屬實戰資源中心</h2>
           <p class="text-sm text-slate-200 mt-1">以下為本書搭配的互動工具、導讀影音，以及企業進階擴充入口。</p>
         </div>
       </div>
 
-      <!-- 卡片一 & 卡片三 並排區 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
-        <!-- 卡片一：免費 Canvas 互動網頁 -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -155,7 +172,6 @@
           </a>
         </div>
 
-        <!-- 卡片三：進階付費購買入口（預留接口） -->
         <div class="bg-white rounded-2xl shadow-sm border-2 border-amber-200 p-6 flex flex-col justify-between relative">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -167,7 +183,7 @@
               專為品保、法遵與資訊團隊打造：包含完整 ISO/IEC 42001 差距分析矩陣、稽核查證工作底稿範本與進階自動化診斷工具。
             </p>
           </div>
-          <!-- TODO: 未來替換為 Portaly 或正式收費網址（請直接修改下方 JS 頂部的 UPGRADE_URL 變數） -->
+          <!-- TODO: 未來替換為 Portaly 或正式收費網址（請修改下方 JS 頂部的 UPGRADE_URL） -->
           <a id="upgrade-btn" href="#upgrade-coming-soon" onclick="handleUpgradeClick(event)"
              class="inline-flex items-center justify-center w-full px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
             了解進階企業授權方案
@@ -176,10 +192,8 @@
             </svg>
           </a>
         </div>
-
       </div>
 
-      <!-- 卡片二：免費 MP4 導讀影音專區（支援擴充至 14 支） -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
           <div>
@@ -214,17 +228,15 @@
 
   </main>
 
-  <!-- 頁尾 -->
   <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
     <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>© 2026 黃國寶 (KP Huang). All rights reserved.</p>
       <button type="button" onclick="resetLockForTesting()" class="text-slate-400 hover:text-slate-600 underline cursor-pointer">
-        重新鎖定（測試驗證畫面用）
+        登出並重新鎖定（測試用）
       </button>
     </div>
   </footer>
 
-  <!-- 進階方案預留提示彈窗 -->
   <div id="upgrade-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
       <h4 class="text-lg font-bold text-slate-900 mb-2">企業進階授權方案即將上線</h4>
@@ -239,13 +251,13 @@
 
   <script>
     // =====================================================================
-    // 【作者設定區】日後修改後端網址、影片、題庫或收費網址，只需改這裡！
+    // 【作者設定區】
     // =====================================================================
 
-    // 1. Google Apps Script 接收端點（請將 Step 1 部署產生的 /exec 網址貼在引號內）
-    const GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyxVN8gztzhHZR7HT09vSi9RIAqfOecMSxEY7o07x5b80LOCpbPAVPYzWmnM78IpA-z/exec";
+    // 1. Google Apps Script 接收端點（請替換為 Step 1 測通的 /exec 網址）
+    const GAS_WEBHOOK_URL = "YOUR_GAS_WEBAPP_URL";
 
-    // 2. 進階付費網頁接口：未來 Portaly 或收費網站上線後，替換這裡的網址即可
+    // 2. 進階付費網頁接口
     const UPGRADE_URL = "#upgrade-coming-soon";
 
     // 3. 書本抽題驗證題庫
@@ -272,7 +284,7 @@
       }
     ];
 
-    // 4. 導讀影音清單（日後可照格式擴充至 14 支，網址尾端記得加 ?rel=0）
+    // 4. 導讀影音清單（可擴充至 14 支）
     const VIDEO_LIST = [
       {
         ep: "01",
@@ -282,7 +294,7 @@
     ];
 
     // =====================================================================
-    // 【系統運作邏輯區】以下不需要修改
+    // 【系統運作邏輯區】
     // =====================================================================
     const STORAGE_KEY = "kp_book_gov_unlocked_v2";
     let currentQuizIndex = 0;
@@ -303,6 +315,49 @@
         renderQuestion();
       }
     });
+
+    async function returningReaderLogin(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById("returning-email").value.trim();
+      const btn = document.getElementById("returning-btn");
+      const fb = document.getElementById("returning-feedback");
+
+      if (!GAS_WEBHOOK_URL || GAS_WEBHOOK_URL === "YOUR_GAS_WEBAPP_URL") {
+        fb.textContent = "尚未設定後端資料庫網址，請先完成 GAS_WEBHOOK_URL 設定。";
+        fb.className = "mt-2 text-xs font-medium text-rose-600";
+        fb.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "驗證中...";
+      fb.classList.add("hidden");
+
+      try {
+        const url = `${GAS_WEBHOOK_URL}?action=checkEmail&email=${encodeURIComponent(emailInput)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data.exists) {
+          fb.textContent = `✓ 歡迎回來${data.name ? "，" + data.name : ""}！正在進入資源中心...`;
+          fb.className = "mt-2 text-xs font-semibold text-emerald-700";
+          fb.classList.remove("hidden");
+          localStorage.setItem(STORAGE_KEY, "true");
+          setTimeout(showPortal, 400);
+        } else {
+          fb.textContent = "查無此 Email 登記紀錄，請先完成下方「首次使用：讀者身分驗證」。";
+          fb.className = "mt-2 text-xs font-medium text-rose-600";
+          fb.classList.remove("hidden");
+        }
+      } catch (err) {
+        fb.textContent = "連線驗證失敗，請確認網路狀態或後端權限設定。";
+        fb.className = "mt-2 text-xs font-medium text-rose-600";
+        fb.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "快速進入";
+      }
+    }
 
     function renderQuestion() {
       const item = QUIZ_BANK[currentQuizIndex];
@@ -353,30 +408,40 @@
     async function submitLeadForm(e) {
       e.preventDefault();
       const btn = document.getElementById("lead-submit-btn");
-      btn.disabled = true;
-      btn.textContent = "資料處理中，即將進入...";
+      const errEl = document.getElementById("lead-error");
+      errEl.classList.add("hidden");
 
-      const payload = {
+      if (!GAS_WEBHOOK_URL || GAS_WEBHOOK_URL === "YOUR_GAS_WEBAPP_URL") {
+        errEl.textContent = "尚未設定 GAS_WEBHOOK_URL，無法寫入後端。";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "資料寫入與開通中...";
+
+      const params = new URLSearchParams({
+        action: "register",
         name: document.getElementById("lead-name").value.trim(),
         email: document.getElementById("lead-email").value.trim(),
         company: document.getElementById("lead-company").value.trim(),
         title: document.getElementById("lead-title").value.trim()
-      };
+      });
 
       try {
-        if (GAS_WEBHOOK_URL && GAS_WEBHOOK_URL !== "https://script.google.com/macros/s/AKfycbyxVN8gztzhHZR7HT09vSi9RIAqfOecMSxEY7o07x5b80LOCpbPAVPYzWmnM78IpA-z/exec") {
-          await fetch(GAS_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain" },
-            body: JSON.stringify(payload)
-          });
+        const res = await fetch(`${GAS_WEBHOOK_URL}?${params.toString()}`);
+        const data = await res.json();
+        if (data.status === "ok") {
+          localStorage.setItem(STORAGE_KEY, "true");
+          showPortal();
+        } else {
+          throw new Error("寫入失敗");
         }
       } catch (err) {
-        console.error("Lead submission error:", err);
-      } finally {
-        localStorage.setItem(STORAGE_KEY, "true");
-        showPortal();
+        errEl.textContent = "資料寫入失敗，請檢查 GAS 部署權限是否設為「所有人」與「執行身分：我」。";
+        errEl.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "送出資料並進入資源中心";
       }
     }
 
