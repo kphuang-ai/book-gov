@@ -224,6 +224,16 @@
         </div>
       </div>
 
+      <!-- 區塊四：推薦與贊助 AI 機構 -->
+      <div id="sponsor-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="mb-5">
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">協力夥伴與序文推薦</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-2">推薦與贊助 AI 機構</h3>
+          <p class="text-xs text-slate-500 mt-1">感謝以下協助本書撰寫序文與推動企業 AI 治理實務落地之專業機構</p>
+        </div>
+        <div id="sponsor-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
     </section>
 
   </main>
@@ -254,7 +264,7 @@
     // 【作者設定區】
     // =====================================================================
 
-    // 1. Google Apps Script 接收端點（請替換為 Step 1 測通的 /exec 網址）
+    // 1. Google Apps Script 接收端點
     const GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyxVN8gztzhHZR7HT09vSi9RIAqfOecMSxEY7o07x5b80LOCpbPAVPYzWmnM78IpA-z/exec";
 
     // 2. 進階付費網頁接口
@@ -292,7 +302,7 @@
         ],
         answer: "c"
       },
-       {
+      {
         q: "核心管理模型：SAFE 邊界法則中的 S 代表什麼意思？",
         options: [
           { key: "a", text: "a. Security" },
@@ -301,8 +311,8 @@
           { key: "d", text: "d. Scope" }
         ],
         answer: "d"
-       },
-       {
+      },
+      {
         q: "核心管理模型：AUDIT 五步法中的 D 代表什麼意思？",
         options: [
           { key: "a", text: "a. Defect" },
@@ -312,7 +322,7 @@
         ],
         answer: "b"
       },
-       {
+      {
         q: "核心管理模型：GROW 商業躍升架構中的 R 代表什麼意思？",
         options: [
           { key: "a", text: "a. Role Shift" },
@@ -326,7 +336,7 @@
 
     // 4. 導讀影音清單（可擴充至 14 支）
     const VIDEO_LIST = [
-     {
+      {
         ep: "01",
         title: "導航篇 國際法規與標準導航",
         embedUrl: "https://www.youtube.com/embed/hHzUPi5Ercw?rel=0"
@@ -380,6 +390,40 @@
         ep: "11",
         title: "Ch09 用數據說話 成效監督測量統計分析與日誌追蹤",
         embedUrl: "https://www.youtube.com/embed/Rd6fWP4audg?rel=0"
+      }
+    ];
+
+    // 5. 推薦與贊助 AI 機構清單（日後可自由增減）
+    const SPONSOR_LIST = [
+      {
+        badge: "序文推薦學府",
+        name: "國立台灣大學EMBA",
+        url: "https://management.ntu.edu.tw/EMBA",
+        services: "高階經理人AI治理及個案討論、企業AI治理"
+      },
+      {
+        badge: "序文推薦學府",
+        name: "長庚大學",
+        url: "https://www.cgu.edu.tw/",
+        services: "高階經理人AI治理及個案討論、企業AI治理、AI研究與應用、AI跨領域應用"
+      },
+      {
+        badge: "序文推薦學府",
+        name: "逢甲大學",
+        url: "https://www.fcu.edu.tw/",
+        services: "高階經理人AI治理及個案討論、企業AI治理、AI研究與應用、AI跨領域應用"
+      },
+      {
+        badge: "序文推薦學府",
+        name: "國立台灣科技大學",
+        url: "https://www.ntust.edu.tw/",
+        services: "高階經理人AI治理及個案討論、企業AI治理、AI研究與應用、AI跨領域應用"
+      },
+      {
+        badge: "推薦與贊助企業",
+        name: "艾創點數位股份有限公司",
+        url: "https://www.ideaxpress.biz/",
+        services: "企業數位轉型顧問與資訊服務公司，專注於 AI 應用、ERP 系統整合與智慧製造解決方案"
       }
     ];
 
@@ -540,6 +584,7 @@
       document.getElementById("gate-lead").classList.add("hidden");
       document.getElementById("portal-section").classList.remove("hidden");
       renderVideos();
+      renderSponsors();
     }
 
     function renderVideos() {
@@ -568,6 +613,43 @@
         player.src = activeVideo.embedUrl;
       }
       document.getElementById("current-video-title").textContent = `${activeVideo.ep}｜${activeVideo.title}`;
+    }
+
+    function renderSponsors() {
+      const container = document.getElementById("sponsor-list");
+      const section = document.getElementById("sponsor-section");
+      if (!container || !section) return;
+
+      if (typeof SPONSOR_LIST === "undefined" || SPONSOR_LIST.length === 0) {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.classList.remove("hidden");
+      container.innerHTML = "";
+
+      SPONSOR_LIST.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bg-slate-50 rounded-xl border border-slate-200 p-5 flex flex-col justify-between gap-4";
+        card.innerHTML = `
+          <div>
+            ${item.badge ? `<span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 mb-2">${item.badge}</span>` : ""}
+            <h4 class="text-base font-bold text-slate-900">${item.name}</h4>
+            <p class="text-xs text-slate-500 mt-2 font-semibold">AI 服務範圍</p>
+            <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">${item.services}</p>
+          </div>
+          ${item.url ? `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center text-sm font-semibold text-sky-700 hover:text-sky-900 hover:underline">
+              前往官方網站
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+          ` : ""}
+        `;
+        container.appendChild(card);
+      });
     }
 
     function handleUpgradeClick(e) {
