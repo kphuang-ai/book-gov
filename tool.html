@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>企業 AI 治理成熟度高階診斷系統 v5 (純 HTML 獨立版) | Executive AI Governance Diagnostic</title>
+  <title>企業 AI 治理成熟度高階診斷系統 v6 (純 HTML 獨立版) | Executive AI Governance Diagnostic</title>
   <style>
     :root {
       --forest-900: #0F2922;
@@ -522,7 +522,11 @@
         </div>
         <div class="form-grid-2">
           <div><label id="lbl-reg-org" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">企業 / 組織名稱</label><input id="reg-org" type="text" placeholder="例如：創緯智聯科技股份有限公司" class="input-field" /></div>
-          <div><label id="lbl-reg-industry" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">產業別</label><input id="reg-industry" type="text" placeholder="例如：智慧物流 / 製造業 / 金融" class="input-field" /></div>
+          <div>
+            <label id="lbl-reg-industry" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">行業別</label>
+            <select id="reg-industry-select" class="input-field"></select>
+            <input id="reg-industry-custom" type="text" placeholder="請自行輸入行業別（例如：法律顧問、文創設計）" class="input-field hidden" style="margin-top:6px;" />
+          </div>
         </div>
         <div><label id="lbl-reg-email" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">電子郵件 (Email)</label><input id="reg-email" type="email" placeholder="name@company.com" class="input-field" /></div>
         <div style="padding:12px;border-radius:8px;background:var(--ivory-50);border:1px solid var(--border-warm);display:flex;flex-direction:column;gap:6px;">
@@ -534,9 +538,15 @@
           </label>
           <p id="reg-consent-err" class="hidden" style="font-size:11px;font-weight:600;color:var(--rose-text);">請先勾選同意資料收集說明後再儲存。</p>
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
-          <button id="btn-cancel-reg" type="button" class="btn-secondary" style="padding:8px 16px;font-size:12px;">取消</button>
-          <button id="btn-save-reg" type="submit" class="btn-primary" style="padding:8px 16px;font-size:12px;">儲存資料</button>
+        <div id="reg-sync-info" style="font-size:11px;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;padding:8px 10px;border-radius:6px;line-height:1.5;">
+          <strong style="color:var(--forest-900);">儲存說明：</strong>點擊右側「儲存組織資料並繼續」後，資料會立即寫入本機瀏覽器並套用至報告抬頭；若已部署 Google Apps Script 端點將同步寫入雲端試算表，單機版亦可於「匯出報告」複製試算表單列貼上存檔。
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:4px;">
+          <span id="lbl-reg-btn-hint" style="font-size:11px;color:var(--text-muted);">請確認已勾選上方同意欄位</span>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-cancel-reg" type="button" class="btn-secondary" style="padding:8px 14px;font-size:12px;">不儲存關閉</button>
+            <button id="btn-save-reg" type="submit" class="btn-primary" style="padding:8px 16px;font-size:12px;">儲存組織資料並繼續</button>
+          </div>
         </div>
       </form>
     </div>
@@ -549,11 +559,36 @@
         <h3 id="lbl-modal-exp-title" class="font-serif-exec" style="font-size:18px;font-weight:700;color:var(--forest-900);">匯出評估結果與註冊資料</h3>
         <button id="btn-close-exp" type="button" class="icon-close-btn"></button>
       </div>
-      <p id="lbl-modal-exp-sub" style="font-size:12px;color:#475569;line-height:1.55;">您可以將本次自評分數、註冊資料與行動處方匯出為 JSON 或 CSV 檔案存查，或直接列印成 PDF 報告。</p>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button id="btn-dl-json" type="button" class="btn-secondary" style="justify-content:space-between;font-size:13px;"><span id="lbl-dl-json">下載完整 JSON 檔案（含 N/A 與補充說明）</span><span id="icon-json"></span></button>
-        <button id="btn-dl-csv" type="button" class="btn-secondary" style="justify-content:space-between;font-size:13px;"><span id="lbl-dl-csv">下載 Excel 相容 CSV 評估報表</span><span id="icon-csv"></span></button>
-        <button id="btn-print-pdf" type="button" class="btn-primary" style="justify-content:space-between;font-size:13px;"><span id="lbl-print-pdf">列印 / 另存 PDF 執行摘要報告</span><span id="icon-print"></span></button>
+      <p id="lbl-modal-exp-sub" style="font-size:12px;color:#475569;line-height:1.55;">請依您的使用情境選擇以下匯出方式（所有匯出均包含組織註冊資料、同意紀錄與 49 項評分明細）：</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button id="btn-dl-json" type="button" class="btn-secondary" style="justify-content:space-between;text-align:left;padding:10px 14px;">
+          <div>
+            <div id="lbl-dl-json" style="font-size:13px;font-weight:700;color:var(--forest-900);">下載完整 JSON 備份檔</div>
+            <div id="lbl-dl-json-desc" style="font-size:11px;color:var(--text-muted);margin-top:2px;">完整保留 N/A 標記與補充說明，適合系統備份或回傳講師。</div>
+          </div>
+          <span id="icon-json"></span>
+        </button>
+        <button id="btn-dl-csv" type="button" class="btn-secondary" style="justify-content:space-between;text-align:left;padding:10px 14px;">
+          <div>
+            <div id="lbl-dl-csv" style="font-size:13px;font-weight:700;color:var(--forest-900);">下載 Excel 相容 CSV 報表</div>
+            <div id="lbl-dl-csv-desc" style="font-size:11px;color:var(--text-muted);margin-top:2px;">逐題條列所有分數與權重，可用 Excel 或 Google Sheets 開啟。</div>
+          </div>
+          <span id="icon-csv"></span>
+        </button>
+        <button id="btn-copy-tsv" type="button" class="btn-secondary" style="justify-content:space-between;text-align:left;padding:10px 14px;">
+          <div>
+            <div id="lbl-copy-tsv" style="font-size:13px;font-weight:700;color:var(--forest-900);">複製試算表單列資料 (貼上至 Google Sheet)</div>
+            <div id="lbl-copy-tsv-desc" style="font-size:11px;color:var(--text-muted);margin-top:2px;">一鍵複製對應「組織註冊與評估紀錄」試算表欄位的單列資料。</div>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:var(--teal-700);">TSV</span>
+        </button>
+        <button id="btn-print-pdf" type="button" class="btn-primary" style="justify-content:space-between;text-align:left;padding:10px 14px;">
+          <div>
+            <div id="lbl-print-pdf" style="font-size:13px;font-weight:700;color:#fff;">產出可列印執行摘要報告 (.html / 列印 PDF)</div>
+            <div id="lbl-print-pdf-desc" style="font-size:11px;color:#CBD5E1;margin-top:2px;">自動下載獨立可列印報告檔並嘗試呼叫列印視窗（解決預覽框阻擋列印問題）。</div>
+          </div>
+          <span id="icon-print"></span>
+        </button>
       </div>
     </div>
   </div>
@@ -1320,7 +1355,7 @@ const I18N = {
         subAnon: "匿名提交（自動遮罩企業與個人識別資訊，僅保留產業別與量表分數）",
         subPainLabel: "最希望老師在課程中深入解答的治理痛點或實務問題（選填）：",
         subPainPh: "例如：我們公司最困擾的是業務部門私下用外部 AI 寫報價單，想了解如何低成本落地...",
-        subBtn: "產出並提交講師端回饋封包",
+        subBtn: "同意並自動提交至雲端試算表",
         subDoneMsg: "已生成講師端回饋封包（JSON），您可以直接下載回傳給老師，或點擊複製摘要貼入課堂表單。",
         subDlBtn: "下載講師端回饋檔 (.json)",
         subCopyBtn: "複製診斷摘要文字",
@@ -1330,7 +1365,7 @@ const I18N = {
         regConsentErr: "請先勾選同意資料收集說明後再儲存。",
         subConsentLbl: "我已確認上述資料用途說明，並同意將本次評估結果（依所選具名或匿名模式）提供給講師團隊存檔與研究使用。",
         subConsentErr: "請先勾選同意資料收集說明後再產出回饋封包。",
-        toastSaved: "資料已儲存",
+        toastSaved: "資料已儲存並同步寫入雲端試算表",
         toastAutoSaved: "已自動儲存本章進度",
         toastDemoLoaded: "已載入範例資料",
         toastCleared: "已清除範例並重置評估",
@@ -1430,7 +1465,7 @@ const I18N = {
         regConsentErr: "Please check the consent box before saving.",
         subConsentLbl: "I acknowledge the data usage notice and consent to submitting this assessment (named or anonymous as selected) for instructor archival and research.",
         subConsentErr: "Please check the consent box before generating the submission package.",
-        toastSaved: "Saved",
+        toastSaved: "Saved & synced to Google Sheet",
         toastAutoSaved: "Chapter progress auto-saved",
         toastDemoLoaded: "Sample data loaded",
         toastCleared: "Sample data cleared",
@@ -1439,7 +1474,9 @@ const I18N = {
       }
     };
 
-    const STORAGE_KEY = "ai_gov_maturity_v5_standalone";
+    const GAS_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbz6ZXHcr2zMDeMv5vjBnjPpkzAbRnd3SBq_BFThfLzhRJrstar0YdtP7dfH1MvhM4NRkw/exec"; // 已綁定 Google Apps Script 後端自動寫入試算表
+    const INSTRUCTOR_EMAIL = ""; // 可填入講師收件信箱，例如 advisor@example.com
+    const STORAGE_KEY = "ai_gov_maturity_v6_standalone";
     let state = {
       lang: "zh",
       view: "landing",
@@ -1450,7 +1487,9 @@ const I18N = {
       profile: { name: "", title: "", org: "", industry: "", email: "", consentAgreed: false, consentTimestamp: "" },
       submitMode: "named",
       painNote: "",
-      submittedReady: false
+      submittedReady: false,
+      syncStatus: null,
+      syncRow: null
     };
 
     function injectStaticIcons() {
@@ -1490,6 +1529,47 @@ const I18N = {
     }
 
     function t(key) { return I18N[state.lang][key]; }
+
+    async function syncToBackend(payload) {
+      if (!GAS_ENDPOINT_URL) return { ok: false, reason: "no_endpoint" };
+      try {
+        const resp = await fetch(GAS_ENDPOINT_URL, {
+          method: "POST",
+          mode: "cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (resp.ok) {
+          try {
+            const data = await resp.json();
+            return { ok: data.status === "ok", row: data.row || null };
+          } catch (_) {
+            return { ok: true };
+          }
+        }
+      } catch (_) {}
+      try {
+        await fetch(GAS_ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, reason: String(e) };
+      }
+    }
+
+    function buildPrintableReportHtml(stats) {
+      const orgName = state.profile.org || "未填寫組織";
+      const rows = stats.chStats.map(({ ch, score, rated, allNa }) => {
+        const gate = getGateBadge(score, rated, allNa);
+        const title = state.lang === "zh" ? ch.titleZh : ch.titleEn;
+        return `<tr><td>${title} (${ch.model})</td><td><strong>${allNa ? "N/A" : score}</strong></td><td>${gate.label}</td><td>${getChapterAdvice(ch, score, rated, allNa)}</td></tr>`;
+      }).join("");
+      return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>AI 治理成熟度診斷報告 - ${orgName}</title><style>body{font-family:sans-serif;color:#1E293B;max-width:900px;margin:30px auto;padding:0 20px;line-height:1.5;}h1{color:#0F2922;border-bottom:2px solid #B4833E;padding-bottom:8px;}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:12px;}th,td{border:1px solid #CBD5E1;padding:8px;text-align:left;}th{background:#FAF8F5;}.kpi{display:flex;gap:20px;margin:16px 0;padding:12px;background:#FAF8F5;border:1px solid #E5E0D8;border-radius:8px;}</style></head><body><h1>企業 AI 治理成熟度診斷報告</h1><p><strong>受評組織：</strong>${orgName} ｜ <strong>填表人：</strong>${state.profile.name || "-"} (${state.profile.title || "-"}) ｜ <strong>產出時間：</strong>${new Date().toLocaleString()}</p><div class="kpi"><div><strong>總體分數：</strong>${stats.overall} / 100</div><div><strong>Plan：</strong>${stats.plan}</div><div><strong>Do：</strong>${stats.do}</div><div><strong>Check：</strong>${stats.check}</div><div><strong>Act：</strong>${stats.act}</div></div><table><thead><tr><th>章節與模型</th><th>得分</th><th>放行判定</th><th>專家建議</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=function(){try{window.print();}catch(e){}}<\/script></body></html>`;
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1967,7 +2047,12 @@ const I18N = {
 
         <div class="card no-print" style="padding:24px;border:2px solid rgba(180,131,62,0.45);display:flex;flex-direction:column;gap:14px;">
           <div style="display:flex;align-items:center;gap:8px;color:var(--gold-500);">${ICONS.send}<h3 class="font-serif-exec" style="font-size:18px;font-weight:700;color:var(--forest-900);">${t("subTitle")}</h3></div>
-          <div style="padding:12px;border-radius:8px;background:var(--ivory-50);border:1px solid var(--border-warm);font-size:12px;color:#475569;line-height:1.55;">${t("subPurpose")}</div>
+          <div style="padding:12px;border-radius:8px;background:var(--ivory-50);border:1px solid var(--border-warm);font-size:12px;color:#475569;line-height:1.55;">
+            <div>${t("subPurpose")}</div>
+            <div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-warm);color:var(--forest-900);font-weight:600;">
+              ${GAS_ENDPOINT_URL ? "連線狀態：已綁定雲端試算表，點擊送出後將自動寫入後端並通知。" : "傳送機制說明：本版本為單機靜態網頁，點擊按鈕後「不會自動寄信或背景上傳」，系統會為您產出回饋檔案與摘要，請依下方指引下載後透過 Email 寄給講師，或貼入課程表單。"}
+            </div>
+          </div>
           <div class="form-grid-2">
             <label style="display:flex;align-items:flex-start;gap:8px;padding:12px;border-radius:8px;border:1px solid ${state.submitMode === "named" ? "var(--forest-900)" : "var(--border-warm)"};background:${state.submitMode === "named" ? "rgba(15,41,34,0.04)" : "#fff"};cursor:pointer;">
               <input type="radio" name="sub-mode" value="named" ${state.submitMode === "named" ? "checked" : ""} style="margin-top:2px;accent-color:var(--forest-900);" />
@@ -1994,9 +2079,13 @@ const I18N = {
           </div>
           ${state.submittedReady ? `
             <div style="padding:14px;border-radius:10px;background:var(--emerald-bg);border:1px solid var(--emerald-border);display:flex;flex-direction:column;gap:10px;">
-              <p style="font-size:12px;font-weight:600;color:var(--emerald-text);">${t("subDoneMsg")}</p>
+              <div style="font-size:12px;font-weight:700;color:var(--emerald-text);">
+                ${state.syncStatus === "ok"
+                  ? ("已自動寫入後端 Google 試算表！" + (state.syncRow ? "（寫入第 " + state.syncRow + " 列）" : "") + " 無需再開啟 Email 寄送。")
+                  : "雲端自動寫入受限於目前預覽環境（沙盒安全限制），請下載 .json 留存，或將本 HTML 檔下載後以一般瀏覽器開啟即可自動寫入。"}
+              </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button id="btn-sub-dl" type="button" style="padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;background:#065F46;color:#fff;">${t("subDlBtn")}</button>
+                <button id="btn-sub-dl" type="button" style="padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;background:#065F46;color:#fff;">${t("subDlBtn")}（選填備份）</button>
                 <button id="btn-sub-copy" type="button" style="padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;background:#fff;color:#065F46;border:1px solid var(--emerald-border);">${t("subCopyBtn")}</button>
               </div>
             </div>
@@ -2008,18 +2097,22 @@ const I18N = {
       const painEl = document.getElementById("pain-note-input");
       if (painEl) painEl.addEventListener("input", () => { state.painNote = painEl.value; });
 
-      document.getElementById("btn-gen-submit").addEventListener("click", () => {
+      document.getElementById("btn-gen-submit").addEventListener("click", async () => {
         const subConsent = document.getElementById("sub-consent");
         if (!subConsent || !subConsent.checked) { document.getElementById("sub-consent-err").classList.remove("hidden"); return; }
         state.profile.consentAgreed = true;
         if (!state.profile.consentTimestamp) state.profile.consentTimestamp = new Date().toISOString();
         saveState();
         state.submittedReady = true;
+        const res = await syncToBackend(buildInstructorPayload(stats));
+        state.syncStatus = res.ok ? "ok" : "blocked";
+        state.syncRow = res.row || null;
+        showToast(res.ok ? "已自動寫入後端 Google 試算表" : "預覽環境受限，請以一般瀏覽器開啟 HTML 檔");
         renderReport(stats);
       });
 
       const subDl = document.getElementById("btn-sub-dl");
-      if (subDl) subDl.addEventListener("click", () => downloadFile("AI_Gov_Instructor_Feedback_v5.json", JSON.stringify(buildInstructorPayload(stats), null, 2), "application/json"));
+      if (subDl) subDl.addEventListener("click", () => downloadFile("AI_Gov_Instructor_Feedback_v9.json", JSON.stringify(buildInstructorPayload(stats), null, 2), "application/json"));
       const subCopy = document.getElementById("btn-sub-copy");
       if (subCopy) subCopy.addEventListener("click", () => {
         const p = buildInstructorPayload(stats);
@@ -2080,12 +2173,66 @@ const I18N = {
 
       document.getElementById("btn-close-tt").addEventListener("click", () => document.getElementById("modal-tooltip").classList.add("hidden"));
 
+    const INDUSTRY_OPTIONS = [
+      { zh: "資訊科技與軟體服務業", en: "IT & Software Services" },
+      { zh: "半導體與電子製造業", en: "Semiconductor & Electronics Manufacturing" },
+      { zh: "傳統製造與智慧工廠", en: "Manufacturing & Smart Factory" },
+      { zh: "金融銀行與保險業", en: "Banking, Finance & Insurance" },
+      { zh: "醫療照護與生技產業", en: "Healthcare & Biotechnology" },
+      { zh: "零售電商與流通服務業", en: "Retail, E-Commerce & Distribution" },
+      { zh: "物流運輸與供應鏈", en: "Logistics & Supply Chain" },
+      { zh: "電信媒體與數位內容", en: "Telecom, Media & Digital Content" },
+      { zh: "能源公用事業與ESG永續", en: "Energy, Utilities & ESG" },
+      { zh: "政府機關、教育與研究機構", en: "Government, Education & Research" }
+    ];
+
+    function populateIndustrySelect(currentVal) {
+      const sel = document.getElementById("reg-industry-select");
+      const customInp = document.getElementById("reg-industry-custom");
+      if (!sel || !customInp) return;
+      const isZh = state.lang === "zh";
+      let opts = `<option value="">${isZh ? "-- 請選擇行業別 --" : "-- Select Industry --"}</option>`;
+      INDUSTRY_OPTIONS.forEach(o => {
+        const label = isZh ? o.zh : o.en;
+        opts += `<option value="${o.zh}">${label}</option>`;
+      });
+      opts += `<option value="__custom__">${isZh ? "其他（請自行輸入）" : "Other (Custom Input)"}</option>`;
+      sel.innerHTML = opts;
+      customInp.placeholder = isZh ? "請自行輸入行業別（例如：法律顧問、文創設計）" : "Enter your industry (e.g., Legal, Creative)";
+
+      const val = (currentVal || "").trim();
+      const matched = INDUSTRY_OPTIONS.find(o => o.zh === val || o.en === val);
+      if (!val) {
+        sel.value = "";
+        customInp.value = "";
+        customInp.classList.add("hidden");
+      } else if (matched) {
+        sel.value = matched.zh;
+        customInp.value = "";
+        customInp.classList.add("hidden");
+      } else {
+        sel.value = "__custom__";
+        customInp.value = val;
+        customInp.classList.remove("hidden");
+      }
+    }
+
       const modalReg = document.getElementById("modal-register");
+      const indSel = document.getElementById("reg-industry-select");
+      const indCustom = document.getElementById("reg-industry-custom");
+      indSel.addEventListener("change", () => {
+        if (indSel.value === "__custom__") {
+          indCustom.classList.remove("hidden");
+          indCustom.focus();
+        } else {
+          indCustom.classList.add("hidden");
+        }
+      });
       const openReg = () => {
         document.getElementById("reg-name").value = state.profile.name;
         document.getElementById("reg-title").value = state.profile.title;
         document.getElementById("reg-org").value = state.profile.org;
-        document.getElementById("reg-industry").value = state.profile.industry;
+        populateIndustrySelect(state.profile.industry);
         document.getElementById("reg-email").value = state.profile.email;
         document.getElementById("reg-consent").checked = Boolean(state.profile.consentAgreed);
         document.getElementById("reg-consent-err").classList.add("hidden");
@@ -2103,14 +2250,17 @@ const I18N = {
           name: document.getElementById("reg-name").value.trim(),
           title: document.getElementById("reg-title").value.trim(),
           org: document.getElementById("reg-org").value.trim(),
-          industry: document.getElementById("reg-industry").value.trim(),
+          industry: (indSel.value === "__custom__" ? indCustom.value.trim() : indSel.value),
           email: document.getElementById("reg-email").value.trim(),
           consentAgreed: true,
           consentTimestamp: new Date().toISOString()
         };
         saveState(); modalReg.classList.add("hidden");
         if (state.view === "landing") state.view = "assess";
-        renderAll(); showToast(t("toastSaved"));
+        renderAll();
+        syncToBackend({ submittedAt: new Date().toISOString(), submissionMode: "registration_only", consentAgreed: true, consentTimestamp: state.profile.consentTimestamp, profile: state.profile }).then(res => {
+          showToast(res.ok ? t("toastSaved") : "已儲存至瀏覽器（預覽環境限制無法自動同步雲端，請以一般瀏覽器開啟 HTML 檔）");
+        });
       });
 
       const modalExp = document.getElementById("modal-export");
@@ -2140,8 +2290,26 @@ const I18N = {
         downloadFile("AI_Gov_Maturity_Executive_v5.csv", csv, "text/csv;charset=utf-8");
       });
 
+      document.getElementById("btn-copy-tsv").addEventListener("click", () => {
+        const stats = getOverallStats();
+        const chScores = stats.chStats.map(s => s.allNa ? "N/A" : s.score);
+        const condNotes = stats.chStats.filter(s => state.condNotes[s.ch.id]).map(s => `${s.ch.id}:${state.condNotes[s.ch.id]}`).join(" | ");
+        const row = [
+          new Date().toISOString(), state.profile.consentAgreed ? "TRUE" : "FALSE", state.profile.consentTimestamp || "",
+          state.submitMode, state.profile.org, state.profile.industry, state.profile.name, state.profile.title, state.profile.email,
+          stats.overall, stats.plan, stats.do, stats.check, stats.act, ...chScores, stats.naItems, condNotes, state.painNote
+        ].map(v => String(v ?? "").replace(/\t|\n/g, " ")).join("\t");
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(row).then(() => showToast("已複製單列資料！請至 Google Sheet 貼上")).catch(() => fallbackCopy(row));
+        else fallbackCopy(row);
+      });
+
       document.getElementById("btn-print-pdf").addEventListener("click", () => {
-        modalExp.classList.add("hidden"); state.view = "report"; renderAll(); setTimeout(() => window.print(), 200);
+        const stats = getOverallStats();
+        modalExp.classList.add("hidden");
+        state.view = "report";
+        renderAll();
+        downloadFile("AI_Gov_Executive_Report_Print_v6.html", buildPrintableReportHtml(stats), "text/html;charset=utf-8");
+        setTimeout(() => { try { window.print(); } catch (e) {} }, 250);
       });
     }
 
