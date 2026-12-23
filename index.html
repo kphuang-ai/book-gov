@@ -231,7 +231,7 @@
           <h3 class="text-lg font-bold text-slate-900 mt-2">推薦與贊助 AI 機構</h3>
           <p class="text-xs text-slate-500 mt-1">感謝以下協助本書撰寫序文與推動企業 AI 治理實務落地之專業機構</p>
         </div>
-        <div id="sponsor-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+       <div id="sponsor-list" class="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-slate-50/70 overflow-hidden"></div>
       </div>
 
     </section>
@@ -408,43 +408,43 @@
       }
     ];
 
-    // 5. 推薦與贊助 AI 機構清單（日後可自由增減）
+   // 5. 推薦與贊助 AI 機構清單（緊湊單列含服務內容，不顯示「AI 服務範圍」標題）
     const SPONSOR_LIST = [
       {
         badge: "序文推薦學府",
         name: "國立台灣大學EMBA",
-        url: "https://management.ntu.edu.tw/EMBA",
-        services: "高階經理人AI治理及個案討論、企業AI治理"
+        services: "高階經理人AI治理及個案討論、企業AI治理",
+        url: "https://management.ntu.edu.tw/EMBA"
       },
       {
         badge: "序文推薦學府",
         name: "長庚大學",
-        url: "https://www.cgu.edu.tw/",
-        services: "高階經理人AI治理及個案討論、企業AI治理、AI研究與應用、AI跨領域應用"
+        services: "高階經理人AI治理及個案討論、企業AI治理、AI研究與應用、AI跨領域應用",
+        url: "https://www.cgu.edu.tw/"
       },
       {
         badge: "序文推薦學府",
         name: "逢甲大學",
-        url: "https://www.fcu.edu.tw/",
-        services: "高階經理人AI治理及個案討論、企業AI治理、AI研究與應用、AI跨領域應用"
+        services: "高階經理人AI治理及個案討論、企業AI治理、AI研究與應用、AI跨領域應用",
+        url: "https://www.fcu.edu.tw/"
       },
       {
         badge: "序文推薦學府",
         name: "國立台灣科技大學",
-        url: "https://www.ntust.edu.tw/",
-        services: "高階經理人AI治理及個案討論、企業AI治理、AI研究與應用、AI跨領域應用"
+        services: "高階經理人AI治理及個案討論、企業AI治理、AI研究與應用、AI跨領域應用",
+        url: "https://www.ntust.edu.tw/"
       },
       {
         badge: "推薦與贊助企業",
         name: "艾創點數位股份有限公司",
-        url: "https://www.ideaxpress.biz/",
-        services: "企業數位轉型顧問與資訊服務公司，專注於 AI 應用、ERP 系統整合與智慧製造解決方案"
+        services: "企業數位轉型顧問與資訊服務公司，專注於 AI 應用、ERP 系統整合與智慧製造解決方案",
+        url: "https://www.ideaxpress.biz/"
       },
       {
         badge: "序文推薦學府",
         name: "台灣人工智慧學校",
-        url: "https://aiacademy.tw/",
-        services: "人才培訓課程：以解決產業實際問題為導向，主要開設經理人班（如經理人 AI PM 班）與技術實作班（如大型語言模型 LLM 實作班），適合企業中高階主管及工程師進修。"
+        services: "人才培訓課程：以解決產業實際問題為導向，主要開設經理人班（如經理人 AI PM 班）與技術實作班（如大型語言模型 LLM 實作班），適合企業中高階主管及工程師進修。",
+        url: "https://aiacademy.tw/"
       }
     ];
 
@@ -636,7 +636,7 @@
       document.getElementById("current-video-title").textContent = `${activeVideo.ep}｜${activeVideo.title}`;
     }
 
-    function renderSponsors() {
+function renderSponsors() {
       const container = document.getElementById("sponsor-list");
       const section = document.getElementById("sponsor-section");
       if (!container || !section) return;
@@ -650,26 +650,25 @@
       container.innerHTML = "";
 
       SPONSOR_LIST.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "bg-slate-50 rounded-xl border border-slate-200 p-5 flex flex-col justify-between gap-4";
-        card.innerHTML = `
-          <div>
-            ${item.badge ? `<span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 mb-2">${item.badge}</span>` : ""}
-            <h4 class="text-base font-bold text-slate-900">${item.name}</h4>
-            <p class="text-xs text-slate-500 mt-2 font-semibold">AI 服務範圍</p>
-            <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">${item.services}</p>
+        const row = document.createElement("div");
+        row.className = "px-4 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 hover:bg-white transition";
+        row.innerHTML = `
+          <div class="flex items-center gap-2 shrink-0 sm:w-64">
+            ${item.badge ? `<span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 whitespace-nowrap shrink-0">${item.badge}</span>` : ""}
+            <span class="text-sm font-bold text-slate-900 truncate">${item.name}</span>
           </div>
+          <p class="text-xs text-slate-600 flex-1 min-w-0 leading-snug">${item.services || ""}</p>
           ${item.url ? `
             <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center text-sm font-semibold text-sky-700 hover:text-sky-900 hover:underline">
+               class="inline-flex items-center text-xs sm:text-sm font-semibold text-sky-700 hover:text-sky-900 hover:underline whitespace-nowrap shrink-0 sm:ml-2">
               前往官方網站
-              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
               </svg>
             </a>
           ` : ""}
         `;
-        container.appendChild(card);
+        container.appendChild(row);
       });
     }
 
